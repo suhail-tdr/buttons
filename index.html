@@ -1,0 +1,3600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Animated Buttons Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  button { min-height: 2rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#070906; --panel:#10130d; --ink:#f3f7ea; --muted:#a9b69b;
+    --line:rgba(220,255,190,.14); --dot:rgba(220,255,190,.13);
+    --chip:#171c12; --shadow:0 18px 44px rgba(0,0,0,.5);
+    --lime:#a3e635; --lime-bright:#c8ff4d;
+    --head:rgba(7,9,6,.88); --hero1:#161c10; --hero2:#090b07;
+  }
+  /* gallery background toggle: black stage by default, light on switch */
+  :root[data-theme="light"]{
+    color-scheme:light;
+    --bg:#eef2e6; --panel:#ffffff; --ink:#12160c; --muted:#55614a;
+    --line:rgba(18,22,12,.14); --dot:rgba(18,22,12,.16);
+    --chip:#ffffff; --shadow:0 18px 44px rgba(40,60,20,.14);
+    --head:rgba(255,255,255,.9); --hero1:#ffffff; --hero2:#e4f0d2;
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  main{max-width:1180px;margin:0 auto;padding:28px 18px 44px}
+
+  /* ---------- intro ---------- */
+  .intro{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin:6px 2px 20px}
+  .intro h1{font-size:clamp(30px,5.4vw,52px);line-height:1.02;font-weight:900;letter-spacing:-.02em;margin:0 0 10px;max-width:14ch}
+  .intro h1 em{font-style:normal;background:linear-gradient(92deg,#e5383b,#f59e0b 34%,#22c55e 58%,#38bdf8 80%,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .intro p{margin:0;color:var(--muted);font-size:16px;line-height:1.5;max-width:52ch;font-weight:500}
+  .intro-actions{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  #splashAll{
+    appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:15px;
+    color:#fff;background:#151722;padding:14px 22px;border-radius:999px;min-height:48px;
+    box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .15s ease;
+  }
+  @media (prefers-color-scheme: dark){ #splashAll{background:#f2f3f8;color:#11131c} }
+  :root[data-theme="dark"] #splashAll{background:#f2f3f8;color:#11131c}
+  :root[data-theme="light"] #splashAll{background:#151722;color:#fff}
+  #themeToggle{
+    appearance:none;cursor:pointer;font:inherit;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:44px;min-height:44px;padding:0;
+    color:var(--ink);background:var(--chip);border:1.5px solid var(--line);
+    border-radius:999px;transition:transform .15s ease;
+  }
+  #themeToggle svg{width:19px;height:19px}
+  #themeToggle:active{transform:scale(.96)}
+  #themeToggle:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+  #splashAll:active{transform:scale(.96)}
+  #splashAll:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+  /* ---------- grid & cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media (min-width:760px){ .grid{grid-template-columns:1fr 1fr} }
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:26px;
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .stage{
+    position:relative;height:252px;overflow:hidden;touch-action:pan-y;cursor:none;
+    background:
+      radial-gradient(420px 220px at 50% 42%, var(--tint) 0%, transparent 68%),
+      radial-gradient(var(--dot) 1.1px, transparent 1.2px);
+    background-size:auto,22px 22px;
+  }
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+  .status{
+    position:absolute;left:14px;bottom:12px;z-index:4;pointer-events:none;
+    display:flex;align-items:center;gap:8px;max-width:calc(100% - 28px);
+    background:var(--chip);border:1px solid var(--line);border-radius:999px;
+    padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  .meta{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:16px 18px 18px}
+  .meta h2{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+  .meta p{margin:0;color:var(--muted);font-size:14px;line-height:1.45;font-weight:500}
+  .tag{
+    flex:none;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:5px 10px;margin-top:2px;
+  }
+  .meta-side{display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:none}
+  .code-btn{
+    appearance:none;cursor:pointer;font:inherit;font-size:12.5px;font-weight:800;
+    display:inline-flex;align-items:center;gap:6px;min-height:36px;
+    color:var(--panel);background:var(--accent);border:0;border-radius:999px;padding:8px 14px;
+    transition:transform .15s ease;
+  }
+  .code-btn svg{width:14px;height:14px}
+  .code-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .code-btn:active{transform:scale(.95)}
+  .code-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+  /* ---------- the buttons ---------- */
+  .btn{
+    position:absolute;left:50%;top:44%;z-index:2;
+    width:min(302px,80%);height:88px;border:0;border-radius:999px;cursor:none;
+    transform:translate(-50%,-50%);
+    font:inherit;font-weight:900;font-size:16.5px;letter-spacing:.18em;
+    touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+    overflow:hidden;will-change:transform;
+  }
+  .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+  .btn::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+    background:radial-gradient(190px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.4),transparent 65%);
+    opacity:var(--shine,0);
+  }
+  .btn .label{position:absolute;left:0;right:0;bottom:13px;z-index:2;text-align:center;padding-left:.18em}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+
+
+  .t-carnage{--tint:rgba(229,56,59,.20);--accent:#e5383b}
+  .t-carnage .btn{color:#fff;background:radial-gradient(120% 170% at 30% 0%,#e5383b 0%,#a4131c 46%,#4d0509 100%);box-shadow:0 22px 38px rgba(164,19,28,.42),inset 0 2px 3px rgba(255,255,255,.35),inset 0 -10px 18px rgba(0,0,0,.5)}
+  .t-carnage .btn::before{background:repeating-linear-gradient(115deg,transparent 0 16px,rgba(0,0,0,.34) 16px 18px,transparent 18px 34px),repeating-linear-gradient(28deg,transparent 0 22px,rgba(0,0,0,.25) 22px 23px,transparent 23px 44px)}
+
+  .t-anti{--tint:rgba(190,185,170,.30);--accent:#8a8574}
+  .t-anti .btn{color:#17181d;background:radial-gradient(120% 170% at 30% 0%,#ffffff 0%,#f1eee5 55%,#cfc9b8 100%);box-shadow:0 22px 38px rgba(90,85,70,.35),inset 0 2px 3px #fff,inset 0 -10px 18px rgba(90,85,70,.35);border:1px solid rgba(23,24,29,.14)}
+  .t-anti .btn::before{background:repeating-linear-gradient(115deg,transparent 0 20px,rgba(23,24,29,.06) 20px 21px,transparent 21px 40px)}
+
+  .t-spidey{--tint:rgba(37,99,235,.18);--accent:#2563eb}
+  .t-spidey .btn{color:#fff;background:linear-gradient(100deg,#c81e2b 0 52%,#1d4ed8 52% 100%);box-shadow:0 22px 38px rgba(29,78,216,.38),inset 0 2px 3px rgba(255,255,255,.4),inset 0 -10px 18px rgba(0,0,0,.42)}
+  .t-spidey .btn::before{background:
+    repeating-radial-gradient(circle at 50% 50%,transparent 0 17px,rgba(255,255,255,.20) 17px 18px,transparent 18px 35px),
+    repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 14deg,rgba(255,255,255,.14) 14deg 15deg,transparent 15deg 29deg)}
+
+  .t-electric{--tint:rgba(56,189,248,.20);--accent:#0ea5e9}
+  .t-electric .btn{color:#dff4ff;background:radial-gradient(120% 170% at 30% 0%,#1e3a5f 0%,#0b1c33 55%,#050d1a 100%);box-shadow:0 22px 38px rgba(14,165,233,.35),inset 0 0 0 1.5px rgba(56,189,248,.65),inset 0 2px 3px rgba(186,230,253,.5),inset 0 -10px 18px rgba(0,0,0,.6)}
+  .t-electric .btn::before{background:repeating-linear-gradient(72deg,transparent 0 26px,rgba(56,189,248,.13) 26px 27px,transparent 27px 52px)}
+
+  .t-lava{--tint:rgba(249,115,22,.20);--accent:#f97316}
+  .t-lava .btn{color:#ffe9d6;background:radial-gradient(120% 170% at 30% 0%,#3a3230 0%,#1c1715 55%,#0c0908 100%);box-shadow:0 22px 40px rgba(249,115,22,.34),inset 0 2px 3px rgba(255,255,255,.22),inset 0 -12px 20px rgba(0,0,0,.65)}
+  .t-lava .btn::before{
+    background:
+      radial-gradient(70px 30px at 24% 78%,rgba(255,110,20,.65),transparent 70%),
+      radial-gradient(56px 26px at 76% 22%,rgba(255,140,30,.55),transparent 70%),
+      radial-gradient(40px 18px at 55% 92%,rgba(255,90,10,.5),transparent 70%),
+      linear-gradient(24deg,transparent 47.4%,rgba(255,150,40,.75) 48%,transparent 48.8%),
+      linear-gradient(158deg,transparent 59.4%,rgba(255,130,30,.65) 60%,transparent 60.8%),
+      linear-gradient(96deg,transparent 31.4%,rgba(255,140,35,.55) 32%,transparent 32.8%),
+      linear-gradient(200deg,transparent 71.4%,rgba(255,160,50,.5) 72%,transparent 72.8%),
+      repeating-linear-gradient(63deg,transparent 0 34px,rgba(0,0,0,.4) 34px 36px,transparent 36px 70px),
+      repeating-linear-gradient(141deg,transparent 0 42px,rgba(0,0,0,.32) 42px 44px,transparent 44px 86px);
+    filter:drop-shadow(0 0 5px rgba(255,120,20,.85));
+    animation:lavaPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes lavaPulse{0%,100%{opacity:.75}50%{opacity:1}}
+
+  .t-fire{--tint:rgba(245,158,11,.24);--accent:#f59e0b}
+  .t-fire .btn{color:#fff7e6;background:radial-gradient(90px 54px at 50% 108%,rgba(254,240,138,.95),transparent 72%),radial-gradient(120% 175% at 32% 0%,#fbbf24 0%,#f97316 42%,#dc2626 78%,#7f1d1d 100%);box-shadow:0 22px 40px rgba(220,38,38,.45),inset 0 2px 3px rgba(255,255,255,.45),inset 0 -12px 20px rgba(127,29,29,.55)}
+  .t-fire .btn::before{background:
+    radial-gradient(56px 34px at 22% 88%,rgba(254,240,138,.75),transparent 70%),
+    radial-gradient(64px 38px at 78% 92%,rgba(253,224,71,.65),transparent 70%),
+    radial-gradient(42px 26px at 55% 100%,rgba(255,255,255,.55),transparent 70%);
+    animation:firePulse 1.5s ease-in-out infinite}
+  @keyframes firePulse{0%,100%{opacity:.65}50%{opacity:1}}
+
+  .t-ice{--tint:rgba(125,211,252,.24);--accent:#0284c7}
+  .t-ice .btn{color:#0b3a56;background:linear-gradient(165deg,#ffffff 0%,#d9f2ff 38%,#9fd9f6 72%,#6fc3ee 100%);box-shadow:0 22px 38px rgba(2,132,199,.32),inset 0 2px 4px #fff,inset 0 -12px 20px rgba(2,132,199,.35);border:1px solid rgba(255,255,255,.8)}
+  .t-ice .btn::before{background:
+    linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 42%,transparent 54%),
+    repeating-linear-gradient(58deg,transparent 0 30px,rgba(255,255,255,.35) 30px 31px,transparent 31px 60px)}
+
+  .t-water{--tint:rgba(6,182,212,.24);--accent:#06b6d4}
+  .t-water .stage{perspective:750px} /* lets the Water button tilt in 3D toward your cursor */
+  .t-water .btn{color:#ecfeff;background:radial-gradient(110px 60px at 18% 0%,rgba(207,250,254,.8),transparent 70%),linear-gradient(168deg,#67e8f9 0%,#0ea5e9 42%,#0369a1 78%,#0c4a6e 100%);box-shadow:0 22px 38px rgba(2,132,199,.45),inset 0 3px 5px rgba(255,255,255,.75),inset 0 -14px 22px rgba(8,47,73,.5);border:1px solid rgba(207,250,254,.65)}
+  .t-water .btn::before{background:
+    radial-gradient(120px 34px at 32% 10%,rgba(255,255,255,.8),transparent 70%),
+    radial-gradient(circle at 84% 30%,rgba(255,255,255,.4) 0 5px,transparent 7px),
+    radial-gradient(circle at 12% 66%,rgba(255,255,255,.32) 0 4px,transparent 6px);
+    animation:waterShine 3.8s ease-in-out infinite}
+  @keyframes waterShine{0%,100%{opacity:.7}50%{opacity:1}}
+
+  .t-galaxy{--tint:rgba(168,85,247,.22);--accent:#a855f7}
+  .t-galaxy .btn{color:#f5ecff;background:
+    radial-gradient(90px 60px at 78% 18%,rgba(236,72,153,.55),transparent 70%),
+    radial-gradient(110px 70px at 16% 86%,rgba(56,189,248,.5),transparent 70%),
+    radial-gradient(130% 180% at 50% 0%,#4c1d95 0%,#241046 55%,#0d0620 100%);
+    box-shadow:0 22px 40px rgba(124,58,237,.45),inset 0 2px 3px rgba(255,255,255,.35),inset 0 -10px 18px rgba(0,0,0,.55)}
+
+  .t-slime{--tint:rgba(74,222,128,.22);--accent:#16a34a}
+  .t-slime .btn{color:#03240f;background:
+    radial-gradient(circle at 16% 72%,rgba(255,255,255,.38) 0 6px,transparent 8px),
+    radial-gradient(circle at 84% 30%,rgba(255,255,255,.34) 0 5px,transparent 7px),
+    radial-gradient(circle at 68% 82%,rgba(220,252,231,.4) 0 8px,transparent 10px),
+    radial-gradient(circle at 38% 88%,rgba(255,255,255,.3) 0 4px,transparent 6px),
+    radial-gradient(120% 175% at 30% 0%,#bbf7d0 0%,#6ee7a0 34%,#22c55e 68%,#15803d 100%);
+    box-shadow:0 22px 38px rgba(22,163,74,.42),inset 0 3px 5px rgba(255,255,255,.8),inset 0 12px 20px rgba(220,252,231,.5),inset 0 -16px 24px rgba(4,80,35,.52)}
+  .t-slime .btn::before{background:
+    radial-gradient(105px 32px at 30% 12%,rgba(255,255,255,.85),transparent 70%),
+    radial-gradient(circle at 78% 68%,transparent 0 6px,rgba(255,255,255,.55) 7px,transparent 9px),
+    radial-gradient(circle at 12% 38%,transparent 0 4px,rgba(255,255,255,.5) 5px,transparent 7px),
+    radial-gradient(circle at 52% 84%,transparent 0 5px,rgba(255,255,255,.45) 6px,transparent 8px)}
+
+  .t-honey{--tint:rgba(245,158,11,.22);--accent:#d97706}
+  .t-honey .btn{color:#4a2a02;background:
+    radial-gradient(90px 54px at 82% 88%,rgba(146,64,14,.55),transparent 72%),
+    radial-gradient(120px 64px at 14% 10%,rgba(254,243,199,.75),transparent 70%),
+    radial-gradient(125% 180% at 32% 0%,#fef3c7 0%,#fcd34d 30%,#f59e0b 62%,#b45309 88%,#92400e 100%);
+    box-shadow:0 22px 38px rgba(217,119,6,.44),inset 0 0 0 2px rgba(146,64,14,.4),inset 0 3px 5px rgba(255,255,255,.85),inset 0 12px 20px rgba(254,243,199,.55),inset 0 -18px 26px rgba(120,53,4,.58)}
+  .t-honey .btn::before{background:
+    radial-gradient(125px 36px at 32% 11%,rgba(255,255,255,.9),transparent 70%),
+    radial-gradient(70px 22px at 76% 20%,rgba(255,255,255,.45),transparent 70%);
+    animation:honeyGlow 4.6s ease-in-out infinite}
+  .t-honey .btn .label{color:#331c01;text-shadow:0 1px 0 rgba(254,243,199,.6)}
+  @keyframes honeyGlow{0%,100%{opacity:.72}50%{opacity:1}}
+
+  .t-ink{--tint:rgba(30,41,82,.22);--accent:#33418c}
+  .t-ink .btn{color:#eef0ff;background:radial-gradient(120% 170% at 30% 0%,#232a4d 0%,#11162e 55%,#05070f 100%);box-shadow:0 22px 38px rgba(17,22,46,.5),inset 0 2px 3px rgba(190,200,255,.4),inset 0 -10px 18px rgba(0,0,0,.6)}
+  .t-ink .btn::before{background:
+    radial-gradient(26px 14px at 86% 80%,rgba(90,110,220,.35),transparent 70%),
+    radial-gradient(18px 10px at 10% 22%,rgba(90,110,220,.28),transparent 70%),
+    repeating-linear-gradient(102deg,transparent 0 34px,rgba(140,160,255,.07) 34px 35px,transparent 35px 68px)}
+
+  /* ---------- fullscreen preview ---------- */
+  #preview{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px}
+  #preview[hidden]{display:none}
+  .preview-backdrop{position:absolute;inset:0;background:rgba(7,9,16,.74);backdrop-filter:blur(6px)}
+  .preview-box{position:relative;width:min(960px,96vw)}
+  .preview-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 2px 12px;color:#fff}
+  .preview-head h2{margin:0;font-size:clamp(22px,4vw,34px);font-weight:900;letter-spacing:-.02em}
+  .preview-head p{margin:3px 0 0;color:rgba(255,255,255,.78);font-size:14px;font-weight:600}
+  #previewClose{
+    appearance:none;cursor:pointer;font:inherit;font-weight:800;font-size:14px;flex:none;
+    display:inline-flex;align-items:center;gap:7px;min-height:44px;
+    color:#11131c;background:#fff;border:0;border-radius:999px;padding:11px 18px;
+  }
+  #previewClose svg{width:15px;height:15px}
+  #previewClose:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+  .preview-card .stage{height:min(66dvh,560px);min-height:340px}
+  .preview-card .btn{width:min(430px,84%);height:112px;font-size:20px}
+  .preview-card .btn .label{bottom:17px}
+  footer{margin:26px 2px 0;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55}
+  @media (prefers-reduced-motion: reduce){
+    .t-lava .btn::before,.t-honey .btn::before,.t-fire .btn::before,.t-water .btn::before{animation:none}
+    #splashAll{transition:none}
+  }
+
+  /* ============ storefront redesign: black + lime, sharp cards ============ */
+  body{
+    background:
+      radial-gradient(900px 420px at 85% -80px, rgba(163,230,53,.14), transparent 62%),
+      var(--bg);
+  }
+  ::selection{background:var(--lime);color:#0a0c08}
+  main{max-width:1240px;padding:22px 16px 48px}
+  .site-head{
+    position:sticky;top:0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:12px clamp(16px,4vw,40px);
+    background:var(--head);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand-mark{
+    flex:none;width:38px;height:38px;display:grid;place-items:center;
+    background:var(--lime);color:#0a0c08;border-radius:9px;
+    font-weight:900;font-size:15px;letter-spacing:-.02em;
+  }
+  .brand-name{font-weight:800;letter-spacing:.14em;font-size:14px;white-space:nowrap}
+  .brand-name b{color:var(--lime);font-weight:900}
+  :root[data-theme="light"] .brand-name b{color:#4d7c0f}
+  #themeToggle{width:42px;height:42px;min-height:42px;padding:0;border-radius:11px}
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(128deg,var(--hero1),var(--hero2) 58%);
+    border:1px solid var(--line);border-radius:18px;
+    padding:clamp(24px,4.5vw,48px);margin:4px 0 18px;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-70px;top:-70px;width:300px;height:300px;border-radius:50%;
+    border:44px solid rgba(163,230,53,.13);pointer-events:none;
+  }
+  .hero-copy{position:relative;z-index:1;max-width:780px}
+  .eyebrow{
+    display:flex;align-items:center;gap:10px;margin:0 0 16px;
+    color:var(--lime);font-size:12px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;
+  }
+  :root[data-theme="light"] .eyebrow{color:#4d7c0f}
+  .eyebrow::before{content:"";width:34px;height:3px;background:var(--lime);border-radius:2px}
+  .hero h1{
+    margin:0 0 16px;font-size:clamp(38px,7vw,72px);line-height:.98;
+    font-weight:900;letter-spacing:-.03em;text-transform:uppercase;
+  }
+  .hero h1 em{font-style:normal;color:var(--lime)}
+  :root[data-theme="light"] .hero h1 em{color:#4d7c0f}
+  .lede{margin:0;color:var(--muted);font-size:16px;line-height:1.6;font-weight:500;max-width:68ch}
+  .lede b{color:var(--ink)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:24px}
+  #splashAll{
+    background:var(--lime);color:#0a0c08;border-radius:12px;
+    text-transform:uppercase;letter-spacing:.06em;font-size:14px;padding:15px 24px;
+    box-shadow:0 12px 30px rgba(163,230,53,.28);
+  }
+  :root[data-theme="dark"] #splashAll,:root[data-theme="light"] #splashAll{background:var(--lime);color:#0a0c08}
+  .browse-btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:48px;
+    padding:14px 22px;border-radius:12px;border:1.5px solid var(--line);
+    color:var(--ink);text-decoration:none;font-weight:800;font-size:14px;
+    text-transform:uppercase;letter-spacing:.06em;background:var(--chip);
+  }
+  .browse-btn:hover{border-color:var(--lime)}
+  .browse-btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+  .hero-stats{
+    position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);
+    gap:14px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);max-width:640px;
+  }
+  .hero-stats b{display:block;font-size:clamp(26px,4vw,38px);font-weight:900;color:var(--lime);line-height:1}
+  :root[data-theme="light"] .hero-stats b{color:#4d7c0f}
+  .hero-stats span{display:block;margin-top:6px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .grid{gap:16px;scroll-margin-top:84px}
+  @media (min-width:700px){ .grid{grid-template-columns:1fr 1fr} }
+  @media (min-width:1120px){ .grid{grid-template-columns:1fr 1fr 1fr} }
+  .card{
+    border-radius:16px;background:var(--panel);
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .card:hover{border-color:rgba(163,230,53,.55);transform:translateY(-3px)}
+  .stage{height:238px;border-bottom:1px solid var(--line)}
+  .status{border-radius:9px;background:var(--chip)}
+  .meta{display:block;padding:16px 16px 16px}
+  .meta .sku{
+    margin:0 0 7px;color:var(--lime);font-size:11px;font-weight:900;
+    letter-spacing:.18em;text-transform:uppercase;
+  }
+  :root[data-theme="light"] .meta .sku{color:#4d7c0f}
+  .meta h2{font-size:21px;font-weight:900;letter-spacing:-.01em;text-transform:uppercase}
+  .meta-side{
+    flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;margin-top:15px;
+  }
+  .tag{
+    margin:0 auto 0 0;border-radius:7px;padding:6px 9px;
+    background:var(--lime);border-color:var(--lime);color:#0a0c08;
+  }
+  .code-btn{
+    border-radius:10px;background:var(--lime);color:#0a0c08;
+    text-transform:uppercase;letter-spacing:.04em;font-size:12px;padding:9px 13px;
+  }
+  .code-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .code-btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+  :root[data-theme="light"] .code-btn.ghost:hover{color:#4d7c0f}
+  .code-btn:focus-visible{outline-color:var(--lime)}
+  #previewClose{background:var(--lime);color:#0a0c08;border-radius:11px;text-transform:uppercase;letter-spacing:.05em}
+  .preview-head h2{text-transform:uppercase}
+  footer{border-top:1px solid var(--line);padding-top:20px;margin-top:30px}
+  @media (max-width:560px){
+    .brand-name{font-size:12.5px;letter-spacing:.1em}
+    .hero{padding:24px 18px;border-radius:16px}
+    .hero::after{width:190px;height:190px;right:-95px;top:-95px;border-width:30px}
+    .hero-actions>*{flex:1;justify-content:center;text-align:center}
+    .meta-side .code-btn{flex:1;justify-content:center}
+    .tag{flex-basis:100%;margin-right:0;justify-self:start;width:max-content}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card{transition:none}
+    .card:hover{transform:none}
+  }
+
+  /* ============ professional polish pass ============
+     One spacing scale (4/8/12/16/24/32/48), equal-height parallel
+     cards, 44px touch targets, consistent radius and shadows. */
+  :root{ --muted:#b7c4a6; --radius:10px; --ease:cubic-bezier(.22,.8,.28,1); }
+  :root[data-theme="light"]{ --muted:#47543c; }
+  body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  main{ max-width:1240px; padding:32px 20px 56px; }
+  :focus-visible{ outline:3px solid var(--lime); outline-offset:3px; }
+
+  /* header */
+  .site-head{
+    min-height:64px; padding:10px clamp(20px,4vw,40px);
+    box-shadow:0 1px 0 var(--line), 0 12px 32px rgba(0,0,0,.18);
+  }
+  .brand{ gap:12px; }
+  .brand-mark{
+    width:40px; height:40px; border-radius:12px; font-size:15px;
+    box-shadow:0 8px 20px rgba(163,230,53,.32), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .brand-name{ font-size:14.5px; letter-spacing:.16em; }
+  #themeToggle{
+    width:44px; height:44px; min-height:44px; border-radius:13px;
+    transition:transform .18s var(--ease), border-color .18s ease, background .18s ease;
+  }
+  #themeToggle:hover{ border-color:var(--lime); transform:translateY(-1px); }
+
+  /* hero */
+  .hero{ border-radius:24px; padding:clamp(32px,5vw,56px); margin:0 0 40px; box-shadow:var(--shadow); }
+  .eyebrow{ margin-bottom:20px; }
+  .hero h1{ font-size:clamp(42px,7vw,76px); margin-bottom:20px; }
+  .lede{ font-size:16.5px; line-height:1.68; max-width:64ch; }
+  .hero-actions{ gap:12px; margin-top:32px; }
+  #splashAll,.browse-btn{
+    min-height:52px; padding:15px 26px; border-radius:14px; font-size:14px;
+    transition:transform .18s var(--ease), box-shadow .18s ease, border-color .18s ease;
+  }
+  #splashAll:hover{ transform:translateY(-2px); box-shadow:0 16px 36px rgba(163,230,53,.38); }
+  .browse-btn:hover{ transform:translateY(-2px); }
+  #splashAll:active,.browse-btn:active{ transform:scale(.97); }
+  .hero-stats{ gap:24px; margin-top:40px; padding-top:28px; }
+  .hero-stats span{ margin-top:8px; line-height:1.45; }
+
+  /* section heading */
+  .section-head{
+    display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+    gap:8px 32px; margin:0 2px 20px;
+  }
+  .section-head h2{
+    margin:0; font-size:clamp(26px,3.6vw,36px); font-weight:900;
+    letter-spacing:-.02em; text-transform:uppercase; line-height:1.05;
+  }
+  .section-head p{ margin:0; color:var(--muted); font-size:15px; font-weight:500; line-height:1.55; max-width:44ch; }
+
+  /* cards: clean, parallel, equal height in every row */
+  .grid{ gap:20px; align-items:stretch; }
+  .card{
+    display:flex; flex-direction:column; height:100%;
+    border-radius:var(--radius);
+    transition:transform .22s var(--ease), border-color .22s ease, box-shadow .22s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px); border-color:rgba(163,230,53,.6);
+    box-shadow:0 24px 52px rgba(0,0,0,.42);
+  }
+  :root[data-theme="light"] .card:hover{ box-shadow:0 24px 52px rgba(40,60,20,.18); }
+  .stage{ height:248px; flex:none; }
+  .status{
+    left:16px; bottom:14px; padding:8px 13px; border-radius:999px;
+    font-size:12px; letter-spacing:.01em; backdrop-filter:blur(8px);
+    box-shadow:0 8px 20px rgba(0,0,0,.22);
+  }
+  .status i{ box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent); }
+  .meta{ display:flex; flex-direction:column; flex:1; padding:20px; }
+  .meta .sku{ margin-bottom:8px; }
+  .meta h2{ font-size:22px; margin-bottom:8px; }
+  .meta p{ font-size:14.5px; line-height:1.6; }
+  .meta-side{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px;
+    margin-top:auto; padding-top:20px; align-items:center;
+  }
+  .tag{
+    grid-column:1 / -1; justify-self:start; margin:0;
+    padding:6px 10px; border-radius:8px; font-size:10.5px; letter-spacing:.1em;
+  }
+  .code-btn{
+    justify-content:center; min-height:44px; padding:11px 14px;
+    border-radius:12px; font-size:12.5px;
+    transition:transform .16s var(--ease), box-shadow .16s ease, border-color .16s ease, color .16s ease;
+  }
+  .code-btn:hover{ transform:translateY(-1px); box-shadow:0 10px 22px rgba(163,230,53,.3); }
+  .code-btn.ghost:hover{ box-shadow:none; }
+  .code-btn:active{ transform:scale(.96); }
+
+  footer{ margin-top:44px; padding-top:24px; font-size:14px; line-height:1.65; max-width:96ch; }
+
+  /* fullscreen preview */
+  .preview-head{ margin-bottom:16px; }
+  #previewClose{ min-height:48px; padding:13px 20px; border-radius:13px; transition:transform .16s var(--ease); }
+  #previewClose:hover{ transform:translateY(-1px); }
+  .preview-card{ border-radius:12px; }
+
+  @media (max-width:640px){
+    main{ padding:20px 14px 48px; }
+    .hero{ padding:28px 20px; margin-bottom:32px; border-radius:20px; }
+    .hero h1{ font-size:clamp(33px,9.1vw,44px); letter-spacing:-.035em; overflow-wrap:normal; hyphens:none; }
+    .lede{ font-size:15.5px; }
+    .hero-actions{ margin-top:24px; }
+    .eyebrow{ font-size:11px; letter-spacing:.16em; }
+    #splashAll,.browse-btn{ padding:14px 10px; font-size:13px; white-space:nowrap; }
+    .hero-stats{ gap:16px; margin-top:32px; padding-top:24px; }
+    .section-head{ margin-bottom:16px; }
+    .grid{ gap:16px; }
+    .stage{ height:236px; }
+    .meta{ padding:18px; }
+    .brand-name{ font-size:12.5px; }
+  }
+
+  /* ============ 3D elements for every button ============
+     Each pill gets a real extruded side wall (stacked offset
+     shadows in its own colours, squashing flat when pressed via
+     --dy), the stage gives it perspective so it tilts and pops
+     toward your cursor, and its label floats above the face.
+     Themed 3D elements orbit each button on the canvas, passing
+     behind it at the top and in front at the bottom. */
+  .stage{ perspective:800px; perspective-origin:50% 40%; }
+  .t-carnage{ --depth:#8f0d16; --depth-dark:#3d0206; --glow:rgba(164,19,28,.45); }
+  .t-anti{ --depth:#cfc9b8; --depth-dark:#9a937c; --glow:rgba(90,85,70,.35); --inset:rgba(90,85,70,.28); --ring:rgba(23,24,29,.16); --labelsh:rgba(255,255,255,.65); }
+  .t-spidey{ --depth:#312e81; --depth-dark:#111827; --glow:rgba(29,78,216,.40); }
+  .t-electric{ --depth:#0b3a5c; --depth-dark:#04101f; --glow:rgba(14,165,233,.40); --ring:rgba(56,189,248,.65); }
+  .t-lava{ --depth:#29201c; --depth-dark:#0c0908; --glow:rgba(249,115,22,.40); }
+  .t-fire{ --depth:#b91c1c; --depth-dark:#7f1d1d; --glow:rgba(220,38,38,.45); }
+  .t-ice{ --depth:#7cc4ea; --depth-dark:#3d8fc2; --glow:rgba(2,132,199,.35); --inset:rgba(2,132,199,.25); --ring:rgba(255,255,255,.8); --labelsh:rgba(255,255,255,.7); }
+  .t-water{ --depth:#0369a1; --depth-dark:#0c3a5c; --glow:rgba(2,132,199,.45); --inset:rgba(8,47,73,.35); --ring:rgba(207,250,254,.65); }
+  .t-galaxy{ --depth:#3b1470; --depth-dark:#160838; --glow:rgba(124,58,237,.45); }
+  .t-slime{ --depth:#16a34a; --depth-dark:#0b6e32; --glow:rgba(22,163,74,.42); --inset:rgba(4,80,35,.30); --labelsh:rgba(255,255,255,.55); }
+  .t-honey{ --depth:#b45309; --depth-dark:#7c3a06; --glow:rgba(217,119,6,.44); --inset:rgba(120,53,4,.35); --ring:rgba(146,64,14,.4); --labelsh:rgba(255,255,255,.5); }
+  .t-ink{ --depth:#1b2350; --depth-dark:#05070f; --glow:rgba(17,22,46,.50); }
+  .card .stage .btn{
+    overflow:visible; transform-style:preserve-3d;
+    box-shadow:
+      0 calc(var(--dy,2.2px) * 1) 0 var(--depth,#333),
+      0 calc(var(--dy,2.2px) * 2) 0 var(--depth,#333),
+      0 calc(var(--dy,2.2px) * 3) 0 var(--depth-dark,#111),
+      0 calc(var(--dy,2.2px) * 4) 0 var(--depth-dark,#111),
+      0 calc(var(--dy,2.2px) * 5) 0 var(--depth-dark,#111),
+      0 30px 42px var(--glow,rgba(0,0,0,.4)),
+      inset 0 0 0 2px var(--ring,transparent),
+      inset 0 2px 3px rgba(255,255,255,.45),
+      inset 0 -12px 20px var(--inset,rgba(0,0,0,.38));
+  }
+  .card .stage .btn::before{ transform:translateZ(2px); }
+  .card .stage .btn::after{ transform:translateZ(8px); }
+  .card .stage .btn .label{
+    transform:translateZ(18px);
+    text-shadow:
+      0 1px 0 var(--labelsh,rgba(0,0,0,.32)),
+      0 2px 0 var(--labelsh,rgba(0,0,0,.32)),
+      0 3px 0 var(--labelsh,rgba(0,0,0,.32)),
+      0 6px 10px rgba(0,0,0,.30);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card,#themeToggle,#splashAll,.browse-btn,.code-btn,#previewClose{ transition:none; }
+    .card:hover,#themeToggle:hover,#splashAll:hover,.browse-btn:hover,.code-btn:hover,#previewClose:hover{ transform:none; }
+  }
+
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">AB</span><span class="brand-name">ANIMATED<b>BUTTONS</b></span></div>
+  <button id="themeToggle" type="button" aria-pressed="true" aria-label="Switch the gallery background between light and dark stage"></button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Interactive collection · Live previews</p>
+      <h1>Twelve buttons.<br><em>Twelve temperaments.</em></h1>
+      <p class="lede">Twelve live buttons with 3D depth — they tilt and pop as you play. Preview fullscreen, or get the code.</p>
+      <div class="hero-actions">
+        <button id="splashAll" type="button">Splash all</button>
+        <a class="browse-btn" href="#grid">Browse buttons <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="hero-stats" aria-label="Collection highlights">
+      <div><b>12</b><span>Live 3D buttons</span></div>
+      <div><b>1</b><span>File per download</span></div>
+      <div><b>2</b><span>Fingers supported</span></div>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>All twelve, live together</h2>
+  </div>
+  <div class="grid" id="grid"></div>
+
+</main>
+<div id="preview" hidden>
+  <div class="preview-backdrop" id="previewBackdrop"></div>
+  <div class="preview-box" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="preview-head">
+      <div><h2 id="previewTitle"></h2><p id="previewHint"></p></div>
+      <button id="previewClose" type="button" aria-label="Close fullscreen preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>Close</button>
+    </div>
+    <div id="previewMount"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var EXPAND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>';
+var DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5L12 16l5.5-5.5M4 20h16"/></svg>';
+
+var DEFS = [
+  { type:"carnage", name:"Carnage", label:"CARNAGE", tag:"Tentacles",
+    blurb:"Venom-style tentacles in spiky red symbiote goo: small feelers while it idles, a fan of barbed tendrils reaching for your cursor, then ten strands latch on and wrap it under its jagged white symbiote eyes — vein cracks and a red slit pupil that snaps to you.",
+    idle:"Feelers out, watching you.", near:"Red tendrils reaching…", grab:"Latched on. Drag slowly.", splash:"Strands flare — red splash." },
+  { type:"anti", name:"Anti-Venom", label:"ANTI-VENOM", tag:"Tentacles",
+    blurb:"Venom-style tentacles in white goo: small feelers while it idles, a fan of thin tendrils reaching for your cursor, then ten strands latch on and wrap it under its big black symbiote eyes.",
+    idle:"Feelers out, watching you.", near:"Tendrils reaching for you…", grab:"Latched on. Drag.", splash:"Strands flare — white splash." },
+  { type:"spidey", name:"Spider-Man", label:"SPIDER-MAN", tag:"Web only",
+    blurb:"Web only — no tentacles, idle or otherwise, and no splash. A sticky web net shoots out and sticks to your cursor, and every touch gives an expanding web ring instead. Big white mask lenses narrow as they track you.",
+    idle:"Web ready. Move your cursor.", near:"Web shooting to you…", grab:"Webbed. Drag.", splash:"Thwip! Web ring!" },
+  { type:"electric", name:"Electric", label:"ELECTRIC", tag:"Electric wave",
+    blurb:"No tentacles — just electricity. Sparks crackle around it while it idles, electric waves flow out to your cursor as you near, and touching it sends a shockwave ring under its glowing eyes.",
+    idle:"Sparks crackling…", near:"Electric waves reaching…", grab:"Charged. Drag.", splash:"Shockwave — sparks everywhere." },
+  { type:"lava", name:"Lava", label:"LAVA", tag:"Hottest",
+    blurb:"Ember eyes, a molten cursor trail, and embers rising while it idles. It glows hotter and brighter the nearer your cursor gets. Tap to erupt. Molten rock chunks tumble around it in 3D.",
+    idle:"Smouldering, eyes glowing.", near:"Glowing hotter…", grab:"Careful — it's hot. Drag.", splash:"Eruption!" },
+  { type:"fire", name:"Fire", label:"FIRE", tag:"Flames",
+    blurb:"Living flames lick along its top edge and lean toward your cursor, growing taller and brighter the nearer you get. Tap to burst into flame. Fireballs orbit it in 3D, tails trailing.",
+    idle:"Flames flickering…", near:"Flames leaning to you…", grab:"Burning. Drag.", splash:"Flame burst!" },
+  { type:"ice", name:"Ice / Frost", label:"FROST", tag:"Coldest",
+    blurb:"Frost-blue eyes follow your cursor, snowflakes trail behind it, and frost sparkles bloom over it as you near — no strands, no chains. Tap and it shatters. Ice crystals tumble around it in 3D.",
+    idle:"Frosty, watching you.", near:"Frost sparkling…", grab:"Frozen to you. Drag.", splash:"Shattered." },
+  { type:"water", name:"Water", label:"WATER", tag:"Aquarium",
+    blurb:"Little fish swim inside it among rolling waves and rising bubbles. Come near and they gather to your cursor; tap for a 3D crown splash that sends them scattering. Glass water orbs orbit it in 3D.",
+    idle:"Fish swimming inside…", near:"Fish gathering, ripples spreading…", grab:"Soaked. Drag.", splash:"Splash! Fish scatter!" },
+  { type:"galaxy", name:"Galaxy", label:"GALAXY", tag:"Cosmic",
+    blurb:"Starry eyes and cosmic dust trailing your cursor — as dots, never strands. Come near and its stars get pulled into a gravity swirl around you. A ringed planet and its moons orbit it in 3D.",
+    idle:"Stars swirling, eyes on you.", near:"Stars swirling toward you…", grab:"Caught in its gravity. Drag.", splash:"A small supernova." },
+  { type:"slime", name:"Slime", label:"SLIME", tag:"Bounciest",
+    blurb:"Translucent jelly with bubbles rising inside it, big round eyes with blush, and a wobbly squash-and-stretch bounce. Tap for a jelly boing. Jelly spheres wobble around it in 3D.",
+    idle:"Wobbling, watching you.", near:"Wobbling faster…", grab:"Squished. Drag it around.", splash:"Boing. Jelly everywhere." },
+  { type:"honey", name:"Honey", label:"HONEY", tag:"Honeycomb",
+    blurb:"A real honeycomb face — wax-walled hexagonal cells filled with glossy honey that glow as your cursor nears, slow drips under its edge, sweet round eyes, and a heavy, slow lean. Tap for a slow golden splash. Golden honeycomb prisms float around it in 3D.",
+    idle:"Honeycomb dripping slowly…", near:"Honeycomb cells glowing…", grab:"Very stuck. Drag slowly.", splash:"A slow golden splash." },
+  { type:"ink", name:"Ink", label:"INK", tag:"Messiest",
+    blurb:"Inky eyes track your cursor and leave a fading ink trail and splatters. No brush-stroke strands. Glossy ink orbs orbit it in 3D.",
+    idle:"Ink pooling, eyes on you.", near:"Ink trailing your cursor…", grab:"Inked. Drag to smear.", splash:"Splatter!" }
+];
+
+var CFG = {
+  carnage:{ colors:["#6d060d","#b30f1a","#e5383b"], cursor:"#dc2626", iris:"#e5383b", sclera:"#ffffff", brow:"#1c0206", outline:"#140204", eye:"carnage", browStyle:"none", k:190, damp:11, shape:"drop",  grav:560, splashN:36, tentacle:"spiky", tent:"#7a0a12", tentAlt:"#b30f1a", tentCore:"rgba(255,110,110,.32)", tentShadow:"rgba(60,2,6,.45)" },
+  anti:   { colors:["#cfc9b8","#efeadd","#ffffff"], cursor:"#57534e", iris:"#17181d", sclera:"#ffffff", brow:"#17181d", outline:"#17181d", eye:"symbiote", browStyle:"none", k:115, damp:14, shape:"drop",  grav:480, splashN:26, tentacle:"goo",  tent:"#f7f2e2", tentCore:"rgba(122,110,84,.22)", tentShadow:"rgba(80,72,52,.38)" },
+  spidey: { colors:["#c81e2b","#ffffff","#2563eb"], cursor:"#2563eb", iris:"#1d4ed8", sclera:"#ffffff", brow:"#111827", outline:"#111827", eye:"lens",     browStyle:"none", k:170, damp:12, shape:"drop",  grav:460, splashN:28, web:true },
+  electric:{colors:["#7dd3fc","#38bdf8","#e0f2fe"], cursor:"#0284c7", iris:"#38bdf8", sclera:"#06283d", brow:"#7dd3fc", outline:"#38bdf8", eye:"glow",     browStyle:"none", k:230, damp:9,  shape:"spark", grav:160, splashN:34, wave:true },
+  lava:   { colors:["#c2410c","#f97316","#fbbf24"], cursor:"#ea580c", iris:"#ea580c", sclera:"#fff7ed", brow:"#ffb37a", outline:"#1c0d04", eye:"almond", browStyle:"none",  k:105, damp:13, shape:"ember", grav:320, splashN:34, orb:"rock", orbSpeed:0.45 },
+  fire:   { colors:["#dc2626","#f97316","#fbbf24","#fef08a"], cursor:"#ea580c", iris:"#b91c1c", sclera:"#fff7ed", brow:"#7f1d1d", outline:"#450a0a", eye:"almond", browStyle:"none", k:190, damp:10, shape:"flame", grav:120, splashN:36, orb:"fireball", orbSpeed:0.8 },
+  ice:    { colors:["#7dd3fc","#bae6fd","#ffffff"], cursor:"#0284c7", iris:"#0284c7", sclera:"#ffffff", brow:"#0b3a56", outline:"#0b3a56", eye:"almond", browStyle:"none",  k:260, damp:16, shape:"shard", grav:640, splashN:30, orb:"crystal", orbSpeed:0.5 },
+  water:  { colors:["#0369a1","#0ea5e9","#67e8f9","#ecfeff"], cursor:"#0284c7", iris:"#0369a1", sclera:"#ffffff", brow:"#0c4a6e", outline:"#0c4a6e", eye:"round", browStyle:"none", k:120, damp:8, shape:"drop", grav:620, splashN:34, blush:true, orb:"bubbleorb", orbSpeed:0.55 },
+  galaxy: { colors:["#a855f7","#ec4899","#38bdf8","#ffffff"], cursor:"#9333ea", iris:"#7c3aed", sclera:"#ffffff", brow:"#e9d5ff", outline:"#1e1038", eye:"almond", browStyle:"none",   k:130, damp:11, shape:"star", grav:60, splashN:36, orb:"planet", orbSpeed:0.42 },
+  slime:  { colors:["#16a34a","#4ade80","#a7f3c0"], cursor:"#16a34a", iris:"#14532d", sclera:"#ffffff", brow:"#06351a", outline:"#06351a", eye:"round",  browStyle:"none",  k:95,  damp:5.2,shape:"bubble",grav:380, splashN:28, blush:true, orb:"jelly", orbSpeed:0.6 },
+  honey:  { colors:["#b45309","#f59e0b","#fcd34d"], cursor:"#d97706", iris:"#92400e", sclera:"#ffffff", brow:"#4a2a02", outline:"#4a2a02", eye:"round",  browStyle:"none",  k:44,  damp:15, shape:"hex",   grav:320, splashN:24, blush:true, orb:"hexprism", orbSpeed:0.32 },
+  ink:    { colors:["#0a0e24","#1b2350","#33418c"], cursor:"#3730a3", iris:"#33418c", sclera:"#ffffff", brow:"#c7d2fe", outline:"#0a0e24", eye:"almond", browStyle:"none",  k:180, damp:11, shape:"inkdrop",grav:560,splashN:34, orb:"inkorb", orbSpeed:0.55 }
+};
+
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+function rand(a,b){ return a+Math.random()*(b-a); }
+function pick(arr){ return arr[(Math.random()*arr.length)|0]; }
+
+/* ---------------- build cards ---------------- */
+var grid = document.getElementById("grid");
+DEFS.forEach(function(d, di){
+  var card = document.createElement("article");
+  card.className = "card t-" + d.type;
+  card.innerHTML =
+    '<div class="stage">' +
+      '<canvas aria-hidden="true"></canvas>' +
+      '<button class="btn" type="button" aria-label="' + d.name + (CFG[d.type].orb ? ' button with 3D elements orbiting it.' : ' button with 3D depth.') + ' Its eyes follow your cursor' + (CFG[d.type].tentacle ? ' and its tentacles reach for it' : '') + (d.type === "spidey" ? ' and its web net shoots to it and every touch gives a web ring, with no splash' : '') + (d.type === "electric" ? ' and electric waves reach for it' : '') + (d.type === "water" ? ' and little fish swim inside it and gather to your cursor' : '') + (d.type === "spidey" ? '. Press for a web ring, drag to stretch.' : '. Press to splash, drag to stretch.') + '">' +
+        '<span class="label">' + d.label + '</span>' +
+      '</button>' +
+      '<div class="status"><i></i><span>' + d.idle + '</span></div>' +
+    '</div>' +
+    '<div class="meta"><div><p class="sku">BTN-' + (di < 9 ? "0" : "") + (di + 1) + ' · LIVE PREVIEW</p><h2>' + d.name + '</h2></div>' +
+    '<div class="meta-side"><span class="tag">' + d.tag + '</span>' +
+    '<button class="code-btn ghost" type="button" data-preview="' + d.type + '" aria-label="Open the ' + d.name + ' button in a fullscreen preview">' + EXPAND_ICON + 'Fullscreen</button>' +
+    '<button class="code-btn" type="button" data-code="' + d.type + '" aria-label="Download the ' + d.name + ' button alone as a standalone HTML file">' + DL_ICON + 'Get code</button></div></div>';
+  grid.appendChild(card);
+  d.el = card;
+});
+
+/* ---------------- stage ---------------- */
+function Stage(def, index){
+  this.def = def; this.cfg = CFG[def.type]; this.type = def.type; this.index = index;
+  this.stageEl = def.el.querySelector(".stage");
+  this.canvas = def.el.querySelector("canvas");
+  this.ctx = this.canvas.getContext("2d");
+  this.btn = def.el.querySelector(".btn");
+  this.statusEl = def.el.querySelector(".status span");
+  this.w = 300; this.h = 252; this.bw = 302; this.bh = 88;
+  this.pointers = new Map();
+  this.ox = 0; this.oy = 0; this.vx = 0; this.vy = 0;
+  this.squash = 0; this.squashV = 0; this.rot = 0; this.tilt = 0;
+  this.scaleX = 1; this.scaleY = 1;
+  this.particles = []; this.rings = []; this.splats = [];
+  this.visible = false;
+  this.status = ""; this.lastSplash = 0; this.combo = 1;
+  this.ambientT = rand(0, .4);
+  this.phase = index * 1.37;
+  /* eyes */
+  this.lookX = 0; this.lookY = 0; this.eyeOpen = 1; this.squint = 1; this.eyeWide = 1; this.pupilScale = 1;
+  /* Symbiote tentacles: Carnage and Anti-Venom. Small idle feelers, a
+     reaching fan toward the cursor, and a ten-strand grab that wraps
+     it. Spider-Man is web only
+     (net + a web ring on every touch); Electric idles with sparks and
+     reaches with electric waves instead of tentacles. */
+  this.flare = 0;
+  this.idleAmt = 1;
+  this.grabStrands = [];
+  this.feelers = [];
+  this.tentHover = null; this.tentHoverS = 0; this.tentDown = [];
+  this.webRings = []; this.shockWaves = [];
+  this.lastWebRingAt = 0; this.lastShockAt = 0;
+  /* Water: fish swimming inside the button, at different depths so
+     the far ones look smaller and fainter behind the waves, plus
+     foam rings left by its 3D crown splash. */
+  this.foamRings = []; this.fishDart = 0; this.fish = [];
+  if (this.type === "water"){
+    this.fish = [
+      { x:-96, yF:0.17, dir:1,  flip:1,  speed:27, size:1.42, depth:1,    phase:0.4, offset:-58, body:"#fb923c", belly:"#ffedd5", fin:"#ea580c", stripe:"rgba(255,247,237,.85)" },
+      { x:84,  yF:0.29, dir:-1, flip:-1, speed:21, size:1.12, depth:0.82, phase:2.6, offset:64,  body:"#facc15", belly:"#fef9c3", fin:"#ca8a04", stripe:"rgba(146,64,14,.45)" },
+      { x:-34, yF:-0.37,dir:1,  flip:1,  speed:36, size:0.8, depth:0.55, phase:4.4, offset:-18, body:"#f9a8d4", belly:"#fdf2f8", fin:"#ec4899", stripe:"rgba(255,255,255,.8)" },
+      { x:36,  yF:0.04, dir:-1, flip:-1, speed:17, size:0.92, depth:0.62, phase:1.5, offset:22,  body:"#5eead4", belly:"#f0fdfa", fin:"#0d9488", stripe:"rgba(4,47,46,.4)" }
+    ];
+  }
+  if (this.cfg.tentacle){
+    for (var fi = 0; fi < 14; fi++){
+      this.feelers.push({
+        ang: (fi / 14) * Math.PI * 2 + rand(-0.18, 0.18),
+        period: rand(3.2, 7), phase: rand(0, 10),
+        len: 13 + rand(0, 21) + (fi % 5 === 0 ? 15 : 0),
+        r: rand(0.9, 2.4), curl: rand(-1.1, 1.1)
+      });
+    }
+  }
+  this.stars = [];
+  for (var i = 0; i < 42; i++) this.stars.push({ x: Math.random(), y: Math.random(), r: rand(.7, 2.1), p: rand(0, 6.28) });
+  /* 3D elements orbiting the button (only where cfg.orb is set —
+     Carnage, Anti-Venom, Spider-Man and Electric have none):
+     themed solids that pass behind it at the top of their orbit
+     and in front at the bottom, shrinking and fading with depth.
+     One big ringed planet leads Galaxy's moons; the rest are each
+     button's own material. */
+  this.orbitT = rand(0, 6.28);
+  this.depthY = 2.2; /* extrusion depth, squashes flat when pressed */
+  this.orbiters = [];
+  var orbN = this.cfg.orb ? 6 : 0;
+  for (var oi = 0; oi < orbN; oi++){
+    var orbR;
+    if (this.type === "galaxy") orbR = oi === 0 ? 15 : rand(4.5, 8);
+    else if (this.type === "honey" || this.type === "ice" || this.type === "lava") orbR = rand(9, 13.5);
+    else orbR = rand(7.5, 12);
+    this.orbiters.push({
+      a: oi / orbN * Math.PI * 2 + rand(-0.22, 0.22),
+      r: orbR, lane: rand(0.86, 1.1), speed: rand(0.82, 1.18),
+      phase: rand(0, 6.28), spin: rand(-1, 1), big: oi === 0
+    });
+  }
+  this.bind();
+  this.resize();
+}
+Stage.prototype.center = function(){ return { x: this.w/2 + this.ox, y: this.h*0.44 + this.oy }; };
+Stage.prototype.setStatus = function(s){
+  if (this.status === s) return;
+  this.status = s; this.statusEl.textContent = s;
+};
+Stage.prototype.resize = function(){
+  var r = this.stageEl.getBoundingClientRect();
+  this.w = Math.max(200, r.width); this.h = Math.max(180, r.height);
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  this.canvas.width = Math.round(this.w * dpr);
+  this.canvas.height = Math.round(this.h * dpr);
+  this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  this.bw = this.btn.offsetWidth || 302; this.bh = this.btn.offsetHeight || 88;
+};
+Stage.prototype.pos = function(e){
+  var r = this.stageEl.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+};
+Stage.prototype.trail = function(p, prevX, prevY){
+  if (REDUCED) return;
+  var dist = Math.hypot(p.x - prevX, p.y - prevY);
+  if (dist < 15) return;
+  var n = dist > 46 ? 3 : 2;
+  for (var i = 0; i < n; i++){
+    var f = (i + 1) / (n + 1);
+    this.particles.push({
+      x: lerp(prevX, p.x, f) + rand(-4, 4), y: lerp(prevY, p.y, f) + rand(-4, 4),
+      vx: rand(-16, 16),
+      vy: this.type === "honey" ? rand(-4, 10) : this.type === "slime" ? rand(-30, -6) : rand(-20, 4),
+      life: 0,
+      max: this.type === "honey" ? rand(.7, 1.15) : this.type === "slime" ? rand(.5, .9) : rand(.4, .75),
+      size: this.type === "honey" ? rand(2.6, 5.4) : this.type === "slime" ? rand(2.4, 5.2) : rand(1.8, 4.2),
+      color: pick(this.cfg.colors), shape: this.cfg.shape,
+      rot: rand(0, 6.28), vr: rand(-6, 6), trail: true
+    });
+  }
+  if (this.particles.length > 340) this.particles.splice(0, this.particles.length - 340);
+};
+Stage.prototype.bind = function(){
+  var self = this;
+  this.stageEl.addEventListener("pointermove", function(e){
+    var p = self.pos(e);
+    var cur = self.pointers.get(e.pointerId);
+    if (cur){
+      var prevX = cur.x, prevY = cur.y;
+      cur.x = p.x; cur.y = p.y;
+      if (cur.down || e.pointerType === "mouse") self.trail(cur, prevX, prevY);
+    } else if (e.pointerType === "mouse"){
+      self.pointers.set(e.pointerId, { id:e.pointerId, x:p.x, y:p.y, rx:p.x, ry:p.y, ringR:16, down:false, type:"mouse" });
+    }
+  });
+  this.stageEl.addEventListener("pointerdown", function(e){
+    var p = self.pos(e);
+    var cur = self.pointers.get(e.pointerId);
+    if (cur){ cur.x = p.x; cur.y = p.y; cur.down = true; cur.sx = p.x; cur.sy = p.y; }
+    else self.pointers.set(e.pointerId, { id:e.pointerId, x:p.x, y:p.y, rx:p.x, ry:p.y, ringR:16, down:true, type:e.pointerType, sx:p.x, sy:p.y });
+    try { self.stageEl.setPointerCapture(e.pointerId); } catch(err){}
+    self.squashV -= 3.2;
+    self.splash(p.x, p.y, 0.45);
+    self.setStatus(self.def.grab);
+  });
+  function release(e, cancelled){
+    var cur = self.pointers.get(e.pointerId);
+    if (!cur) return;
+    var p = self.pos(e);
+    if (cur.down && !cancelled){
+      var moved = Math.hypot(p.x - cur.sx, p.y - cur.sy);
+      self.squashV += moved < 14 ? 5.2 : 4.0;
+      self.splash(p.x, p.y, moved < 14 ? 1 : 0.8);
+      self.setStatus(self.def.splash);
+      self.splashMsgUntil = performance.now() + 1600;
+    }
+    if (e.pointerType === "mouse" && !cancelled){
+      cur.down = false; cur.x = p.x; cur.y = p.y;
+    } else {
+      self.pointers.delete(e.pointerId);
+    }
+  }
+  this.stageEl.addEventListener("pointerup", function(e){ release(e, false); });
+  this.stageEl.addEventListener("pointercancel", function(e){ release(e, true); });
+  this.stageEl.addEventListener("lostpointercapture", function(e){
+    var cur = self.pointers.get(e.pointerId);
+    if (cur && cur.type !== "mouse") self.pointers.delete(e.pointerId);
+    else if (cur) cur.down = false;
+  });
+  this.stageEl.addEventListener("pointerleave", function(e){
+    var cur = self.pointers.get(e.pointerId);
+    if (cur && !cur.down) self.pointers.delete(e.pointerId);
+  });
+  this.btn.addEventListener("click", function(e){
+    if (e.detail === 0){ /* keyboard */
+      var c = self.center();
+      self.squashV += 5.2; self.splash(c.x, c.y, 1);
+      self.setStatus(self.def.splash);
+      self.splashMsgUntil = performance.now() + 1600;
+    }
+  });
+  window.addEventListener("blur", function(){ self.pointers.clear(); });
+  if ("ResizeObserver" in window) new ResizeObserver(function(){ self.resize(); }).observe(this.stageEl);
+};
+
+/* proximity of a pointer to the pill: 0 far .. 1 touching */
+Stage.prototype.strength = function(p){
+  if (p.down) return 1;
+  var c = this.center();
+  var dx = Math.max(Math.abs(p.x - c.x) - this.bw/2, 0);
+  var dy = Math.max(Math.abs(p.y - c.y) - this.bh/2, 0);
+  var d = Math.hypot(dx, dy);
+  return clamp(1 - d/230, 0, 1);
+};
+
+/* ---------------- splash ---------------- */
+Stage.prototype.splash = function(x, y, power){
+  this.flare = 1; /* tentacles flare outward, then reach again */
+  var nowMs = performance.now();
+  if (this.type === "spidey"){
+    /* web only, no splash: every touch gives an expanding web ring,
+       and no particle burst, splat or shockwave at all */
+    if (nowMs - this.lastWebRingAt > 220){
+      this.lastWebRingAt = nowMs;
+      this.webRings.push({ x:x, y:y, t:0, power:Math.max(power, 0.75), seed:rand(0, 6.28) });
+      if (this.webRings.length > 5) this.webRings.shift();
+    }
+    return;
+  }
+  if (this.type === "electric" && nowMs - this.lastShockAt > 200){
+    this.lastShockAt = nowMs;
+    this.shockWaves.push({ x:x, y:y, t:0, power:Math.max(power, 0.75), seed:rand(0, 6.28) });
+    if (this.shockWaves.length > 5) this.shockWaves.shift();
+  }
+  if (this.grabStrands && this.grabStrands.length){
+    var fx = x, fy = y;
+    this.grabStrands.forEach(function(s){
+      s.pts.forEach(function(pt, j){
+        if (j === 0) return;
+        var dx = pt.x - fx, dy = pt.y - fy, d = Math.max(24, Math.hypot(dx, dy));
+        var kick = 3.2 * (j / (s.pts.length - 1));
+        pt.px -= dx / d * kick; pt.py -= dy / d * kick;
+      });
+    });
+  }
+  var now = performance.now();
+  this.combo = (now - this.lastSplash < 650) ? Math.min(1.9, this.combo + 0.3) : 1;
+  this.lastSplash = now;
+  var cfg = this.cfg, c = this.center();
+  if (this.type === "water"){ this.waterSplash(x, y, power); return; }
+  var n = Math.round(cfg.splashN * power * this.combo * (REDUCED ? 0.4 : 1));
+  for (var i = 0; i < n; i++){
+    var a = rand(0, Math.PI*2);
+    var bias = Math.atan2(y - c.y, x - c.x);
+    if (i % 2 === 0) a = bias + rand(-1.5, 1.5);
+    var sp = rand(90, 380) * power * this.combo;
+    if (this.type === "honey") sp *= 0.38; /* thick and slow */
+    if (this.type === "slime") sp *= 1.08; /* jelly burst */
+    if (this.type === "electric") sp *= 1.25;
+    if (this.type === "fire") sp *= 1.1;
+    this.particles.push({
+      x: x + rand(-8, 8), y: y + rand(-6, 6),
+      vx: Math.cos(a)*sp,
+      vy: Math.sin(a)*sp - (this.type==="lava" || this.type==="fire" ? 150 : this.type==="slime" ? 70 : this.type==="honey" ? 12 : 40),
+      life: 0,
+      max: this.type==="honey" ? rand(.85, 1.6) : this.type==="slime" ? rand(.55, 1.15) : rand(.45, 1.05),
+      size: this.type==="honey" ? rand(3, 9) : this.type==="slime" ? rand(2.5, 7) : rand(2, 5.5),
+      color: pick(cfg.colors),
+      shape: this.type==="slime" && i % 3 === 0 ? "blob" : cfg.shape, /* jelly chunks among the bubbles */
+      /* 3D depth: nearer bits fly bigger and brighter, farther
+         bits smaller and fainter, projected from the splash point */
+      z: rand(-42, 42), vz: rand(-95, 95), ox: x, oy: y,
+      rot: rand(0, 6.28), vr: rand(-9, 9)
+    });
+  }
+  if (this.particles.length > 340) this.particles.splice(0, this.particles.length - 340);
+  this.rings.push({ t: 0, power: power });
+  if (this.type === "ink" || this.type === "lava" || this.type === "water"){
+    this.splats.push({ x:x, y:y, t:0, max: 2.6,
+      r: rand(20, 34) * power + 12, seed: Math.random()*10 });
+    if (this.splats.length > 6) this.splats.shift();
+  }
+};
+
+/* Water's splash, in pseudo-3D: a crown of glossy droplets thrown up
+   and outward with real depth (z), so nearer drops draw bigger and
+   brighter and farther ones smaller and fainter, a central jet, a
+   puff of mist, and foam rings spreading over the surface. The fish
+   inside scatter away from the splash point. */
+Stage.prototype.waterSplash = function(x, y, power){
+  var self = this;
+  var boost = power * this.combo;
+  var scale = REDUCED ? 0.4 : 1;
+  function drop(vx, vy, z, vz, size, max, shape){
+    self.particles.push({
+      x: x + rand(-6, 6), y: y + rand(-4, 4), vx: vx, vy: vy,
+      z: z, vz: vz, ox: x, oy: y, landY: y + rand(26, 44),
+      life: 0, max: max, size: size,
+      color: pick(["#0ea5e9", "#38bdf8", "#67e8f9", "#bae6fd", "#ecfeff"]),
+      shape: shape || "drop3d", rot: 0, vr: 0
+    });
+  }
+  /* crown: droplets launched up and out in an ellipse, each with its
+     own depth so the crown reads as a ring in 3D, not a flat burst */
+  var crownN = Math.round(30 * boost * scale);
+  for (var i = 0; i < crownN; i++){
+    var a = (i / crownN) * Math.PI * 2 + rand(-0.14, 0.14);
+    var out = rand(62, 158) * boost;
+    drop(Math.cos(a) * out,
+         -rand(185, 345) * Math.min(1.25, boost),
+         Math.sin(a) * rand(14, 34),
+         Math.sin(a) * rand(55, 150) * boost,
+         rand(2.4, 5.6), rand(.55, 1.05));
+  }
+  /* central jet shooting straight up */
+  var jetN = Math.round(15 * boost * scale);
+  for (var j = 0; j < jetN; j++)
+    drop(rand(-34, 34) * boost, -rand(275, 450) * Math.min(1.25, boost),
+         rand(-26, 26), rand(-46, 46), rand(2.8, 6.2), rand(.6, 1.1));
+  /* low secondary spray skimming the surface */
+  var sprayN = Math.round(14 * boost * scale);
+  for (var k = 0; k < sprayN; k++){
+    var sa = rand(0, Math.PI * 2);
+    drop(Math.cos(sa) * rand(120, 235) * boost, -rand(45, 130) * boost,
+         Math.sin(sa) * rand(10, 30), Math.sin(sa) * rand(70, 160) * boost,
+         rand(1.8, 3.8), rand(.45, .85));
+  }
+  /* mist hanging over the splash */
+  var mistN = Math.round(16 * boost * scale);
+  for (var m = 0; m < mistN; m++)
+    drop(rand(-95, 95) * boost, -rand(35, 135) * boost,
+         rand(-52, 52), rand(-40, 40), rand(1.1, 2.6), rand(.5, .95), "mist");
+  if (this.particles.length > 420) this.particles.splice(0, this.particles.length - 420);
+  /* foam rings spreading over the surface, plus the pill shockwave */
+  this.foamRings.push({ x:x, y:y, t:0, dur:1.05, power:boost, seed:rand(0, 6.28), maxR:118 * Math.min(1.3, boost) });
+  if (this.foamRings.length > 6) this.foamRings.shift();
+  this.rings.push({ t: 0, power: power });
+  /* the fish scatter away from the splash */
+  this.fishDart = 1;
+  var local = this.stageToLocal(x, y);
+  this.fish.forEach(function(f){
+    f.dir = f.x >= local.x ? 1 : -1;
+  });
+};
+/* foam rings + the translucent crown sheet that rises and collapses */
+Stage.prototype.drawFoam = function(t){
+  if (!this.foamRings.length) return;
+  var ctx = this.ctx, self = this;
+  this.foamRings.forEach(function(r){
+    var u = clamp(r.t / r.dur, 0, 1);
+    var ease = 1 - Math.pow(1 - u, 3);
+    var R = 14 + ease * r.maxR;
+    var fade = (1 - u) * 0.85;
+    ctx.save();
+    /* crown sheet: a wobbling wall of water early in the splash */
+    if (u < 0.5 && r.power > 0.5 && !REDUCED){
+      var crownH = Math.sin(Math.PI * u / 0.5) * 36 * Math.min(1.25, r.power);
+      var baseR = 12 + ease * r.maxR * 0.62;
+      ctx.globalAlpha = (1 - u * 2) * 0.4;
+      ctx.strokeStyle = "#bae6fd"; ctx.lineWidth = 2;
+      ctx.shadowColor = "rgba(56,189,248,.8)"; ctx.shadowBlur = 9;
+      for (var s = 0; s < 14; s++){
+        var a = s / 14 * Math.PI * 2 + r.seed;
+        var wob = 0.72 + 0.38 * Math.abs(Math.sin(a * 3.5 + r.seed * 2));
+        var bx = r.x + Math.cos(a) * baseR, by = r.y + Math.sin(a) * baseR * 0.42;
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.quadraticCurveTo(bx + Math.cos(a) * 7, by - crownH * wob * 0.6,
+                             bx + Math.cos(a) * 13, by - crownH * wob);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = (1 - u * 2) * 0.5;
+      ctx.beginPath();
+      ctx.ellipse(r.x, r.y - crownH * 0.82, baseR + 11, (baseR + 11) * 0.4, 0, 0, 6.29);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+    /* spreading foam ring, wobbling like a real ripple edge */
+    for (var ring = 0; ring < 2; ring++){
+      var rr = R * (ring ? 0.66 : 1);
+      var alpha = fade * (ring ? 0.55 : 0.9);
+      if (alpha <= 0.01) continue;
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = ring ? "#7dd3fc" : "#ecfeff";
+      ctx.lineWidth = (ring ? 2 : 3.4) * (1 - u * 0.65);
+      ctx.shadowColor = "rgba(14,165,233,.65)"; ctx.shadowBlur = 7;
+      ctx.beginPath();
+      for (var i = 0; i <= 40; i++){
+        var ang = i / 40 * Math.PI * 2;
+        var wobR = rr * (1 + 0.05 * Math.sin(ang * 6 + r.seed + t * 3));
+        var px = r.x + Math.cos(ang) * wobR;
+        var py = r.y + Math.sin(ang) * wobR * 0.44; /* flattened: seen at an angle, in 3D */
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath(); ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    /* foam bubbles riding the ring edge */
+    ctx.fillStyle = "#ffffff";
+    for (var b = 0; b < 16; b++){
+      var ba = b / 16 * Math.PI * 2 + r.seed * 1.7;
+      var br = R * (0.92 + 0.13 * Math.sin(ba * 5 + r.seed));
+      ctx.globalAlpha = fade * (0.35 + 0.5 * Math.abs(Math.sin(ba * 3 + r.seed)));
+      ctx.beginPath();
+      ctx.arc(r.x + Math.cos(ba) * br, r.y + Math.sin(ba) * br * 0.44,
+              1.4 + 1.8 * Math.abs(Math.sin(ba * 4 + r.seed)), 0, 6.29);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+};
+/* one little fish, drawn facing +x in local button coordinates; the
+   caller flips it by scaling, and the flip eases through zero so the
+   turn looks like the fish rolling over in 3D */
+Stage.prototype.drawFish = function(f, t){
+  var ctx = this.ctx;
+  var s = f.size * (this.bh / 88);
+  var bob = REDUCED ? 0 : Math.sin(t * 1.9 + f.phase) * 3.2;
+  var fy = f.yF * this.bh + bob;
+  var wag = REDUCED ? 0 : Math.sin(t * (7 + this.fishDart * 7) + f.phase * 3) * 2.6;
+  ctx.save();
+  ctx.globalAlpha = 0.58 + 0.42 * f.depth;
+  /* soft shadow under the fish, for depth */
+  ctx.fillStyle = "rgba(8,47,73,.35)";
+  ctx.beginPath(); ctx.ellipse(f.x, fy + 11 * s, 13 * s, 3 * s, 0, 0, 6.29); ctx.fill();
+  ctx.translate(f.x, fy);
+  ctx.rotate(REDUCED ? 0 : Math.cos(t * 1.9 + f.phase) * 0.06 * f.dir);
+  ctx.scale(f.flip * s, s);
+  /* tail fin, wagging */
+  ctx.fillStyle = f.fin;
+  ctx.beginPath();
+  ctx.moveTo(-9, 0);
+  ctx.quadraticCurveTo(-15, -3 + wag * 0.5, -19.5, -6.5 + wag);
+  ctx.quadraticCurveTo(-16.5, wag * 0.35, -19.5, 6.5 + wag);
+  ctx.quadraticCurveTo(-15, 3 + wag * 0.5, -9, 0);
+  ctx.closePath(); ctx.fill();
+  /* dorsal fin */
+  ctx.beginPath();
+  ctx.moveTo(-4, -5.2);
+  ctx.quadraticCurveTo(1, -10.5, 6, -5.6);
+  ctx.quadraticCurveTo(1, -4.2, -4, -5.2);
+  ctx.closePath(); ctx.fill();
+  /* body */
+  var grad = ctx.createLinearGradient(0, -7, 0, 7);
+  grad.addColorStop(0, f.body); grad.addColorStop(0.62, f.body); grad.addColorStop(1, f.belly);
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.moveTo(13.5, 0);
+  ctx.quadraticCurveTo(7, -6.8, -2, -6.2);
+  ctx.quadraticCurveTo(-10, -5, -12, 0);
+  ctx.quadraticCurveTo(-10, 5, -2, 6.2);
+  ctx.quadraticCurveTo(7, 6.8, 13.5, 0);
+  ctx.closePath(); ctx.fill();
+  /* stripes, clipped to the body */
+  ctx.save(); ctx.clip();
+  ctx.fillStyle = f.stripe;
+  [-5.5, 0.5].forEach(function(sx){
+    ctx.beginPath();
+    ctx.ellipse(sx, 0, 2.1, 7.5, 0.18, 0, 6.29);
+    ctx.fill();
+  });
+  /* glossy back highlight */
+  ctx.fillStyle = "rgba(255,255,255,.5)";
+  ctx.beginPath(); ctx.ellipse(2, -4.4, 7.5, 1.9, -0.12, 0, 6.29); ctx.fill();
+  ctx.restore();
+  /* pectoral fin, flapping */
+  var flap = REDUCED ? 0 : Math.sin(t * 9 + f.phase * 2) * 1.6;
+  ctx.fillStyle = f.fin;
+  ctx.globalAlpha *= 0.9;
+  ctx.beginPath();
+  ctx.moveTo(3.5, 2.2);
+  ctx.quadraticCurveTo(-0.5, 6.5 + flap, -4.5, 6 + flap);
+  ctx.quadraticCurveTo(0.5, 3.2, 3.5, 2.2);
+  ctx.closePath(); ctx.fill();
+  /* gill curve, eye and mouth */
+  ctx.strokeStyle = "rgba(8,47,73,.35)"; ctx.lineWidth = 1.1;
+  ctx.beginPath(); ctx.arc(4.6, 0, 4.6, -1.15, 1.15); ctx.stroke();
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath(); ctx.arc(8.6, -1.7, 1.9, 0, 6.29); ctx.fill();
+  ctx.fillStyle = "#0c1a24";
+  ctx.beginPath(); ctx.arc(9.2, -1.7, 1.05, 0, 6.29); ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath(); ctx.arc(9.55, -2.05, 0.38, 0, 6.29); ctx.fill();
+  ctx.strokeStyle = "rgba(8,47,73,.5)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(12.2, 0.9, 1.5, 0.5, 2.2); ctx.stroke();
+  ctx.restore();
+  /* a tiny bubble trail from the nearer fish */
+  if (!REDUCED && f.depth >= 0.8){
+    var cyc = (t * 0.32 + f.phase * 0.37) % 1;
+    ctx.save();
+    ctx.globalAlpha = (1 - cyc) * 0.65;
+    ctx.strokeStyle = "rgba(236,254,255,.95)"; ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.arc(f.x + f.flip * 15 * s + Math.sin(t * 3 + f.phase) * 2,
+            fy - 3 - cyc * 24, 1 + cyc * 1.9, 0, 6.29);
+    ctx.stroke();
+    ctx.restore();
+  }
+};
+
+/* ---------------- update ---------------- */
+Stage.prototype.update = function(dt, t){
+  var cfg = this.cfg, c = this.center();
+  var down = [], hover = null, hoverS = 0, anyP = null;
+  var self = this;
+  this.pointers.forEach(function(p){
+    if (p.down) down.push(p);
+    if (!anyP || p.down) anyP = p;
+    if (!p.down){ var s = self.strength(p); if (s > hoverS){ hoverS = s; hover = p; } }
+    /* cursor ring lags behind the real pointer */
+    var lag = REDUCED ? 1 : Math.min(1, dt * 13);
+    p.rx += (p.x - p.rx) * lag;
+    p.ry += (p.y - p.ry) * lag;
+    var targetR = p.down ? 11 : 15 + self.strength(p) * 11;
+    p.ringR += (targetR - p.ringR) * Math.min(1, dt * 12);
+  });
+
+  /* magnetic lean toward the cursor; drag pulls further (firmer with more fingers) */
+  var tx = 0, ty = 0, tiltTarget = 0;
+  var hasReach = !!(cfg.tentacle || cfg.web || cfg.wave);
+  if (down.length){
+    var ax = 0, ay = 0;
+    down.forEach(function(p){ ax += p.x; ay += p.y; });
+    ax /= down.length; ay /= down.length;
+    var pull = (hasReach ? 0.24 : 0.20) / Math.sqrt(down.length);
+    tx = clamp((ax - this.w/2) * pull, -56, 56);
+    ty = clamp((ay - this.h*0.44) * pull, -42, 42);
+    tiltTarget = clamp((ax - this.w/2) / this.w * 9, -5, 5);
+  } else if (hover && hoverS > 0.04){
+    var lean = hasReach ? 0.20 : 0.16;
+    if (this.type === "honey") lean *= 0.65; /* heavy: it barely leans */
+    if (this.type === "slime") lean *= 1.12; /* eager jelly lean */
+    tx = clamp((hover.x - this.w/2) * lean * hoverS, -34, 34);
+    ty = clamp((hover.y - this.h*0.44) * lean * hoverS, -22, 22);
+    tiltTarget = clamp((hover.x - this.w/2) / this.w * 11, -6, 6) * hoverS;
+  }
+  this.tilt += (tiltTarget - this.tilt) * Math.min(1, dt * (this.type === "honey" ? 3.2 : this.type === "slime" ? 10 : 8));
+  var k = cfg.k, damp = cfg.damp;
+  this.vx += ((tx - this.ox) * k - this.vx * damp) * dt;
+  this.vy += ((ty - this.oy) * k - this.vy * damp) * dt;
+  this.ox += this.vx * dt; this.oy += this.vy * dt;
+  this.rot = clamp(this.vx * 0.008, -5, 5) + this.tilt;
+
+  /* squash spring + grow slightly as the cursor nears */
+  var springK = this.type === "slime" ? 165 : this.type === "honey" ? 52 : 150;
+  var springDamp = this.type === "slime" ? 3.1 : this.type === "honey" ? 10.5 : 9;
+  this.squashV += (-this.squash * springK - this.squashV * springDamp) * dt;
+  this.squash += this.squashV * dt;
+  var press = down.length ? (this.type === "slime" ? 0.115 : this.type === "honey" ? 0.05 : 0.07) : 0;
+  var base = 1 + 0.035 * hoverS;
+  if (hasReach && !REDUCED) base += Math.sin(t * (this.type === "electric" ? 3.4 : 1.9) + this.phase) * 0.008; /* breathing */
+  var sqF = this.type === "slime" ? 0.05 : this.type === "honey" ? 0.028 : 0.035;
+  var sqMax = this.type === "slime" ? 0.2 : 0.16;
+  var sy = (1 - press + clamp(this.squash * sqF, -sqMax, sqMax)) * base;
+  var sx = (1 + press * 0.8 - clamp(this.squash * sqF * 0.8, -sqMax * 0.85, sqMax * 0.85)) * base;
+  if (this.type === "slime" && !down.length && !REDUCED){
+    /* jelly wobble, faster and bigger as your cursor nears */
+    var wob = Math.sin(t * (2.6 + 2.2 * hoverS) + this.phase) * (0.02 + 0.014 * hoverS)
+            + Math.sin(t * 5.1 + this.phase * 1.7) * 0.006;
+    sy += wob; sx -= wob;
+  }
+  if (this.type === "honey" && !down.length && !REDUCED){
+    var swell = Math.sin(t * 1.1 + this.phase) * 0.008; /* slow viscous swell */
+    sy += swell; sx -= swell * 0.5;
+  }
+  this.scaleX = sx; this.scaleY = sy;
+  /* 3D for every button: the orbit speeds up as you near or press,
+     the extruded side wall squashes flat under a press and lifts
+     taller as you approach, and the whole pill tilts toward your
+     cursor and pops out of the stage (perspective is on the stage).
+     Heavy Honey barely tilts; eager Slime tilts most after Water. */
+  var strengthNow = down.length ? 1 : hoverS;
+  if (!REDUCED)
+    this.orbitT += dt * (cfg.orbSpeed || 0.55) * (1 + strengthNow * 1.15 + this.flare * 0.8);
+  var dyTarget = down.length ? 0.65 : 2.1 + hoverS * 0.95;
+  this.depthY += (dyTarget - this.depthY) * Math.min(1, dt * 10);
+  this.btn.style.setProperty("--dy", this.depthY.toFixed(2) + "px");
+  var tilt3d = "";
+  if (!REDUCED){
+    var tiltAmt = (this.type === "honey" ? 5.5 : this.type === "slime" ? 8 :
+                   this.type === "water" ? 9 : 10.5) * (anyP ? 1 : 0.5);
+    var popZ = down.length ? -9 : hoverS * 12 + this.flare * 5;
+    tilt3d = " rotateY(" + (this.lookX * tiltAmt).toFixed(2) + "deg)" +
+             " rotateX(" + (-this.lookY * tiltAmt * 0.62).toFixed(2) + "deg)" +
+             " translateZ(" + popZ.toFixed(1) + "px)";
+  }
+  this.btn.style.transform =
+    "translate(calc(-50% + " + this.ox.toFixed(1) + "px), calc(-50% + " + this.oy.toFixed(1) + "px))" +
+    " rotate(" + this.rot.toFixed(2) + "deg) scale(" + sx.toFixed(3) + "," + sy.toFixed(3) + ")" + tilt3d;
+  var heat = down.length ? 1 : hoverS;
+  if (this.type === "lava")
+    this.btn.style.filter = "brightness(" + (1 + 0.38 * heat).toFixed(3) + ") saturate(" + (1 + 0.55 * heat).toFixed(3) + ")";
+  else if (this.type === "ice")
+    this.btn.style.filter = "brightness(" + (1 + 0.14 * heat).toFixed(3) + ") saturate(" + (1 + 0.35 * heat).toFixed(3) + ")";
+  else if (this.type === "galaxy")
+    this.btn.style.filter = "brightness(" + (1 + 0.18 * heat).toFixed(3) + ") saturate(" + (1 + 0.45 * heat).toFixed(3) + ")";
+  else if (this.type === "slime")
+    this.btn.style.filter = "brightness(" + (1 + 0.16 * heat).toFixed(3) + ") saturate(" + (1 + 0.4 * heat).toFixed(3) + ")";
+  else if (this.type === "honey")
+    this.btn.style.filter = "brightness(" + (1 + 0.2 * heat).toFixed(3) + ") saturate(" + (1 + 0.45 * heat).toFixed(3) + ")";
+  else if (this.type === "fire")
+    this.btn.style.filter = "brightness(" + (1 + 0.3 * heat).toFixed(3) + ") saturate(" + (1 + 0.5 * heat).toFixed(3) + ")";
+  else if (this.type === "water")
+    this.btn.style.filter = "brightness(" + (1 + 0.16 * heat).toFixed(3) + ") saturate(" + (1 + 0.4 * heat).toFixed(3) + ")";
+
+  /* shine spot follows the cursor across the button face */
+  if (anyP){
+    var mx = clamp((anyP.x - (c.x - this.bw/2)) / this.bw * 100, 0, 100);
+    var my = clamp((anyP.y - (c.y - this.bh/2)) / this.bh * 100, 0, 100);
+    this.btn.style.setProperty("--mx", mx.toFixed(1) + "%");
+    this.btn.style.setProperty("--my", my.toFixed(1) + "%");
+    this.btn.style.setProperty("--shine", (down.length ? 0.9 : 0.25 + 0.65 * hoverS).toFixed(2));
+  } else {
+    this.btn.style.setProperty("--shine", "0");
+  }
+
+  /* eyes: pupils track the cursor, wander when alone, blink together */
+  var lookTX, lookTY, lookSpeed;
+  if (anyP){
+    lookTX = clamp((anyP.x - c.x) / 155, -1, 1);
+    lookTY = clamp((anyP.y - (c.y - 15)) / 115, -1, 1);
+    lookSpeed = this.type === "electric" || this.type === "fire" ? 16 : this.type === "carnage" ? 15 : this.type === "spidey" ? 13 : 11;
+  } else if (REDUCED){
+    lookTX = 0; lookTY = 0; lookSpeed = 4;
+  } else if (this.type === "carnage"){
+    /* Carnage never rests: wide, darting saccades while it idles */
+    lookTX = Math.sin(t * 0.9 + this.phase) * 0.72 + Math.sin(t * 3.1 + this.phase * 2.1) * 0.2;
+    lookTY = Math.cos(t * 0.7 + this.phase * 1.3) * 0.42;
+    lookSpeed = 5.2;
+  } else {
+    /* idle wander with little saccade-like steps */
+    lookTX = Math.sin(t * 0.65 + this.phase) * 0.55 + Math.sin(t * 2.3 + this.phase * 2.1) * 0.12;
+    lookTY = Math.cos(t * 0.5 + this.phase * 1.3) * 0.35;
+    lookSpeed = 3.4;
+  }
+  var lookLag = Math.min(1, dt * lookSpeed);
+  this.lookX += (lookTX - this.lookX) * lookLag;
+  this.lookY += (lookTY - this.lookY) * lookLag;
+  var blinkCycle = (t + this.phase) % 4.3;
+  var blinkOpen = 1;
+  if (!REDUCED && blinkCycle < 0.22) blinkOpen = 1 - 0.88 * Math.sin(Math.PI * blinkCycle / 0.22);
+  else if (!REDUCED && blinkCycle > 0.42 && blinkCycle < 0.62 && ((t + this.phase) % 12.9) < 4.3)
+    blinkOpen = 1 - 0.7 * Math.sin(Math.PI * (blinkCycle - 0.42) / 0.2); /* occasional double-blink */
+  var squintTarget = 1;
+  if (down.length) squintTarget = cfg.eye === "lens" ? 0.42 : cfg.eye === "symbiote" ? 0.58 : cfg.eye === "carnage" ? 0.44 : 0.32;
+  else if (cfg.eye === "lens") squintTarget = 1 - 0.2 * hoverS;       /* lenses narrow in focus */
+  else if (cfg.eye === "carnage") squintTarget = 1 - 0.16 * hoverS;   /* Carnage narrows on its prey */
+  else if (cfg.eye === "symbiote") squintTarget = 1 + 0.06 * hoverS;  /* symbiote eyes widen */
+  this.squint += (squintTarget - this.squint) * Math.min(1, dt * 12);
+  this.eyeOpen = blinkOpen * this.squint;
+  this.eyeWide += ((1 + 0.1 * hoverS + this.flare * 0.08) - this.eyeWide) * Math.min(1, dt * 8);
+  this.pupilScale += ((1 + 0.22 * hoverS + (down.length ? 0.18 : 0)) - this.pupilScale) * Math.min(1, dt * 7);
+  this.flare = Math.max(0, this.flare - dt * 1.7);
+  this.tentDown = down; this.tentHover = hover; this.tentHoverS = hoverS;
+  if (cfg.tentacle) this.updateTentacles(dt, t, down, hover, hoverS);
+
+  /* Water: fish patrol inside the button, gather toward your cursor
+     when it nears (each keeping its own offset, so they spread out),
+     and dart away for a moment after a splash */
+  if (this.type === "water"){
+    this.fishDart = Math.max(0, this.fishDart - dt * 1.35);
+    var fishTarget = down.length ? down[0] : hover;
+    var fishStrength = down.length ? 1 : hoverS;
+    var localP = fishTarget ? this.stageToLocal(fishTarget.x, fishTarget.y) : null;
+    var selfFish = this;
+    this.fish.forEach(function(f){
+      var lim = Math.max(30, selfFish.bw / 2 - 34 * f.size);
+      if (!REDUCED){
+        var sp = f.speed * (0.85 + 0.3 * Math.sin(t * 0.9 + f.phase))
+               * (1 + selfFish.fishDart * 2.4);
+        if (localP && fishStrength > 0.2 && selfFish.fishDart < 0.25){
+          var goal = clamp(localP.x + f.offset, -lim, lim);
+          if (Math.abs(goal - f.x) > 16){ f.dir = goal > f.x ? 1 : -1; sp *= 1.55; }
+          else sp *= 0.35; /* arrived: hover near the cursor */
+        } else if (f.x > lim) f.dir = -1;
+        else if (f.x < -lim) f.dir = 1;
+        f.x = clamp(f.x + f.dir * sp * dt, -lim - 8, lim + 8);
+      }
+      f.flip += (f.dir - f.flip) * Math.min(1, dt * 6.5);
+      if (Math.abs(f.flip) < 0.08) f.flip = 0.08 * f.dir; /* never fully edge-on */
+    });
+  }
+
+  /* status line */
+  if (performance.now() < (this.splashMsgUntil || 0)) { /* hold splash msg */ }
+  else if (down.length) this.setStatus(this.def.grab);
+  else if (hoverS > 0.12) this.setStatus(this.def.near);
+  else this.setStatus(this.def.idle);
+
+  /* ambient emitters */
+  if (this.visible && !REDUCED){
+    this.ambientT -= dt;
+    if (this.ambientT <= 0){
+      this.ambientT = this.type === "honey" ? rand(.55, 1.0) : this.type === "electric" || this.type === "fire" ? rand(.07, .16) : rand(.16, .42);
+      this.ambient(c);
+    }
+  }
+
+  /* particles */
+  var grav = cfg.grav;
+  for (var i = this.particles.length - 1; i >= 0; i--){
+    var p = this.particles[i];
+    if (p.z === undefined){ p.z = rand(-34, 34); p.vz = rand(-16, 16); p.ox = p.x; p.oy = p.y; }
+    p.life += dt;
+    if (p.life >= p.max){ this.particles.splice(i, 1); continue; }
+    var g;
+    if (p.shape === "flame") g = -240;
+    else if (p.shape === "ember" && !p.trail) g = -160;
+    else if (p.shape === "drop3d") g = 780; /* snappy, heavy water */
+    else if (p.shape === "mist") g = -34;   /* mist floats */
+    else if (p.trail) g = 26;
+    else if (p.ambient && p.shape === "bubble") g = -26;
+    else if (p.ambient) g = 40;
+    else g = grav;
+    p.vy += g * dt;
+    p.vx *= (1 - dt * (p.shape === "star" ? 1.6 : p.shape === "mist" ? 2.1 : 0.7));
+    p.vy *= (1 - dt * (p.shape === "star" ? 1.6 : p.shape === "mist" ? 1.4 : 0.25));
+    p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+    if (p.z !== undefined){ p.z += p.vz * dt; p.vz *= (1 - dt * 0.55); }
+    /* 3D droplets land back on the surface and leave a foam fleck */
+    if (p.shape === "drop3d" && p.vy > 70 && p.y >= p.landY){
+      if (Math.random() < 0.3 && this.foamRings.length < 10)
+        this.foamRings.push({ x:p.x, y:p.landY, t:0, dur:0.55, power:0.35, seed:rand(0, 6.28), maxR:rand(16, 30) });
+      this.particles.splice(i, 1); continue;
+    }
+    if (p.y > this.h - 6 && p.vy > 0 && p.shape !== "spark"){ p.y = this.h - 6; p.vy *= -0.35; p.vx *= 0.7; }
+  }
+  for (var j = this.rings.length - 1; j >= 0; j--){
+    this.rings[j].t += dt * 1.7;
+    if (this.rings[j].t >= 1) this.rings.splice(j, 1);
+  }
+  for (var m = this.splats.length - 1; m >= 0; m--){
+    this.splats[m].t += dt;
+    if (this.splats[m].t >= this.splats[m].max) this.splats.splice(m, 1);
+  }
+  for (var wr = this.webRings.length - 1; wr >= 0; wr--){
+    this.webRings[wr].t += dt / 0.95;
+    if (this.webRings[wr].t >= 1) this.webRings.splice(wr, 1);
+  }
+  for (var sw = this.shockWaves.length - 1; sw >= 0; sw--){
+    this.shockWaves[sw].t += dt / 0.85;
+    if (this.shockWaves[sw].t >= 1) this.shockWaves.splice(sw, 1);
+  }
+  for (var fr = this.foamRings.length - 1; fr >= 0; fr--){
+    this.foamRings[fr].t += dt;
+    if (this.foamRings[fr].t >= this.foamRings[fr].dur) this.foamRings.splice(fr, 1);
+  }
+};
+
+/* ---- Symbiote tentacles (Carnage and Anti-Venom) ----
+   Small feelers form
+   and retract around the edge while idle, a fan of thirteen thin
+   tendrils sprouts along the edge facing the cursor as it nears, and
+   pressing latches on ten strands of mixed gauges that grow out,
+   wrap the cursor at spread grip points, sag, wriggle and thin under
+   stretch. Every strand tapers to a point and roots in a mound of
+   goo — no outlines, no ball tips. Spider-Man and Electric do not
+   use this at all: web only, and electric waves. */
+Stage.prototype.pillEdge = function(lx, ly, inset){
+  var s = Math.max(0, this.bw/2 - this.bh/2);
+  var qx = clamp(lx, -s, s);
+  var dx = lx - qx, dy = ly, d = Math.hypot(dx, dy);
+  if (d < 0.001){ dx = 0; dy = -1; d = 1; }
+  var nx = dx/d, ny = dy/d, r = this.bh/2 - (inset || 0);
+  return { x: qx + nx*r, y: ny*r, nx: nx, ny: ny };
+};
+Stage.prototype.localToStage = function(lx, ly){
+  var c = this.center(), rot = this.rot * Math.PI / 180;
+  var cosR = Math.cos(rot), sinR = Math.sin(rot);
+  var x = lx * this.scaleX, y = ly * this.scaleY;
+  return { x: c.x + x*cosR - y*sinR, y: c.y + x*sinR + y*cosR };
+};
+Stage.prototype.stageToLocal = function(px, py){
+  var c = this.center(), rot = -this.rot * Math.PI / 180;
+  var dx = px - c.x, dy = py - c.y;
+  var cosR = Math.cos(rot), sinR = Math.sin(rot);
+  return { x: (dx*cosR - dy*sinR) / this.scaleX, y: (dx*sinR + dy*cosR) / this.scaleY };
+};
+Stage.prototype.edgePoint = function(e){
+  var p = this.localToStage(e.x, e.y);
+  var rot = this.rot * Math.PI / 180, cosR = Math.cos(rot), sinR = Math.sin(rot);
+  p.nx = e.nx*cosR - e.ny*sinR; p.ny = e.nx*sinR + e.ny*cosR;
+  return p;
+};
+/* point on the pill edge facing (px,py), shifted `off` px along the edge */
+Stage.prototype.edgeToward = function(px, py, off, inset){
+  var lp = this.stageToLocal(px, py);
+  var e = this.pillEdge(lp.x, lp.y, inset);
+  if (off) e = this.pillEdge(e.x - e.ny*off, e.y + e.nx*off, inset);
+  return this.edgePoint(e);
+};
+Stage.prototype.edgeAtAngle = function(ang, inset){
+  return this.edgePoint(this.pillEdge(Math.cos(ang)*400, Math.sin(ang)*400, inset));
+};
+/* a curling tendril centreline */
+Stage.prototype.limbPoints = function(x, y, ang, len, curl, phase, t, segs){
+  var pts = [{ x:x, y:y }], px = x, py = y;
+  for (var i = 1; i <= segs; i++){
+    var u = i / segs;
+    var a = ang + curl*u*u + (REDUCED ? 0 : Math.sin(t*2.9 + phase + u*5.2) * 0.2 * u);
+    px += Math.cos(a) * len / segs; py += Math.sin(a) * len / segs;
+    pts.push({ x:px, y:py });
+  }
+  return pts;
+};
+Stage.prototype.strandColor = function(side){
+  if (this.cfg.tentAlt) return side < 0 ? this.cfg.tent : this.cfg.tentAlt;
+  return this.cfg.tent;
+};
+/* one goo strand: root mound + tapered ribbon to a point, with a bulge
+   of fluid pumping root-to-tip and a shaded / glowing core */
+Stage.prototype.drawStrand = function(pts, baseR, tipR, color, phase, t){
+  if (!pts || pts.length < 2 || baseR <= 0.15) return;
+  var ctx = this.ctx, cfg = this.cfg, n = pts.length - 1;
+  var radii = [], left = [], right = [];
+  for (var i = 0; i <= n; i++){
+    var s = i / n;
+    var pump = REDUCED ? 1 : 1 + 0.24 * Math.sin(t*6.5 - s*8.5 + phase) * Math.sin(Math.PI*s);
+    var r = Math.max(0.28, (tipR + (baseR - tipR) * Math.pow(1 - s, 0.72)) * pump);
+    radii.push(r);
+    var a = pts[Math.max(0, i-1)], b = pts[Math.min(n, i+1)];
+    var dx = b.x - a.x, dy = b.y - a.y, d = Math.max(0.001, Math.hypot(dx, dy));
+    left.push({ x: pts[i].x - dy/d*r, y: pts[i].y + dx/d*r });
+    right.push({ x: pts[i].x + dy/d*r, y: pts[i].y - dx/d*r });
+  }
+  ctx.save();
+  ctx.shadowColor = cfg.tentShadow;
+  ctx.shadowBlur = this.type === "electric" ? 13 : 7;
+  ctx.shadowOffsetY = this.type === "electric" ? 0 : 3;
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, baseR * 1.18, 0, 6.29); ctx.fill();
+  ctx.beginPath();
+  left.forEach(function(p, j){ if (j === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+  for (var j2 = n; j2 >= 0; j2--) ctx.lineTo(right[j2].x, right[j2].y);
+  ctx.closePath(); ctx.fill();
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  if (this.type === "carnage"){
+    /* barbs along the strand, alternating sides — spiky symbiote goo */
+    ctx.fillStyle = "#4d0509";
+    for (var sp = 1; sp < n; sp++){
+      var sDir = sp % 2 ? 1 : -1;
+      var pa = pts[sp - 1], pb = pts[sp + 1];
+      var pdx = pb.x - pa.x, pdy = pb.y - pa.y;
+      var pd = Math.max(0.001, Math.hypot(pdx, pdy));
+      var nx2 = -pdy / pd * sDir, ny2 = pdx / pd * sDir;
+      var spikeLen = radii[sp] * 2.1 + 2;
+      ctx.beginPath();
+      ctx.moveTo(pts[sp].x - pdx / pd * radii[sp] * 0.8, pts[sp].y - pdy / pd * radii[sp] * 0.8);
+      ctx.lineTo(pts[sp].x + nx2 * spikeLen, pts[sp].y + ny2 * spikeLen);
+      ctx.lineTo(pts[sp].x + pdx / pd * radii[sp] * 0.8, pts[sp].y + pdy / pd * radii[sp] * 0.8);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+  if (cfg.tentCore){
+    ctx.strokeStyle = cfg.tentCore; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    if (this.type === "electric"){ ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 9; }
+    for (var k = 0; k < n; k++){
+      /* highlight offset toward the light, so the strand shades
+         like a round 3D tube instead of a flat ribbon */
+      ctx.lineWidth = Math.max(0.6, radii[k] * 0.55);
+      ctx.beginPath();
+      ctx.moveTo(pts[k].x - radii[k] * 0.34, pts[k].y - radii[k] * 0.38);
+      ctx.lineTo(pts[k+1].x - radii[k+1] * 0.34, pts[k+1].y - radii[k+1] * 0.38);
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+  }
+  ctx.restore();
+};
+
+Stage.prototype.updateTentacles = function(dt, t, down, hover, hoverS){
+  this.tentDown = down; this.tentHover = hover; this.tentHoverS = hoverS;
+  var active = down.length ? 1 : hoverS;
+  var targetIdle = clamp(1 - active * 1.15, 0, 1);
+  this.idleAmt += (targetIdle - this.idleAmt) * Math.min(1, dt * 5);
+  var self = this;
+  /* spawn the grab for each newly pressed pointer: ten strands,
+     fewer each as more fingers join */
+  down.forEach(function(p){
+    var has = self.grabStrands.some(function(s){ return s.pid === p.id && !s.retract; });
+    if (has) return;
+    var per = Math.max(4, Math.min(10, Math.floor(24 / Math.max(1, down.length))));
+    var spacing = per > 1 ? 24 * 9 / (per - 1) : 0;
+    var GRIP = [[-15,2],[-12,-6],[-8,9],[-5,-10],[0,0],[3,14],[7,-9],[10,8],[13,-4],[15,5]];
+    for (var i = 0; i < per; i++){
+      var gi = per > 1 ? Math.round(i * 9 / (per - 1)) : 4;
+      var off = (i - (per - 1) / 2) * spacing + rand(-4.5, 4.5);
+      var anchor = self.edgeToward(p.x, p.y, off, 4);
+      var base, tip;
+      if (i % 3 === 1){ base = rand(7.4, 9.5); tip = rand(0.85, 1.25); }
+      else if (i % 3 === 0){ base = rand(4.9, 6.6); tip = rand(0.65, 1.0); }
+      else { base = rand(2.9, 4.3); tip = rand(0.45, 0.75); }
+      var gx = p.x + GRIP[gi][0], gy = p.y + GRIP[gi][1];
+      var len = Math.max(1, Math.hypot(gx - anchor.x, gy - anchor.y));
+      var ux = (gx - anchor.x) / len, uy = (gy - anchor.y) / len;
+      var pts = [];
+      for (var j = 0; j < 12; j++)
+        pts.push({ x: anchor.x + ux*j*0.7, y: anchor.y + uy*j*0.7,
+                   px: anchor.x + ux*j*0.7, py: anchor.y + uy*j*0.7 });
+      self.grabStrands.push({
+        pid: p.id, slot: gi, off: off, grip: GRIP[gi], base: base, tip: tip,
+        slack: 1.02 + Math.pow(Math.random(), 1.6) * 0.3, sag: rand(0.05, 0.35),
+        phase: rand(0, 6.28), curl: rand(-0.08, 0.08),
+        waveAmp: rand(0.05, 0.16), waveSpeed: rand(3.6, 7),
+        grow: 0, delay: Math.abs(i - (per - 1) / 2) * 0.028 + rand(0, 0.03),
+        L0: Math.max(70, len), pts: pts, retract: false, retractT: 0,
+        lastGrip: { x: gx, y: gy }, side: off < 0 ? -1 : 1, thin: 1
+      });
+    }
+  });
+  /* rope physics: verlet points, pinned root and grip, slack + sag */
+  var fan = 1 / Math.pow(Math.max(1, down.length), 1.35);
+  var crowdFirm = down.length > 1 ? 1 : 0;
+  for (var si = this.grabStrands.length - 1; si >= 0; si--){
+    var s = this.grabStrands[si];
+    var p = null;
+    down.forEach(function(q){ if (q.id === s.pid) p = q; });
+    if (!p && !s.retract){ s.retract = true; s.retractT = 0; }
+    var anchor, tipTarget;
+    if (s.retract){
+      s.retractT += dt;
+      anchor = this.edgeToward(s.lastGrip.x, s.lastGrip.y, s.off * fan, 4);
+      var rk = clamp(s.retractT / 0.3, 0, 1), ease = rk*rk*(3 - 2*rk);
+      tipTarget = { x: lerp(s.lastGrip.x, anchor.x, ease), y: lerp(s.lastGrip.y, anchor.y, ease) };
+      s.thin = 1 - ease * 0.85;
+      if (rk >= 1){ this.grabStrands.splice(si, 1); continue; }
+    } else {
+      anchor = this.edgeToward(p.x, p.y, s.off * fan, 4);
+      if (s.delay > 0) s.delay -= dt;
+      else s.grow = Math.min(1, s.grow + dt / 0.34);
+      var ge = 1 - Math.pow(1 - s.grow, 3);
+      var gx2 = p.x + s.grip[0] + (REDUCED ? 0 : Math.sin(t*1.7 + s.phase) * 2.2);
+      var gy2 = p.y + s.grip[1] + (REDUCED ? 0 : Math.cos(t*1.4 + s.phase) * 1.6);
+      s.lastGrip = { x: gx2, y: gy2 };
+      tipTarget = { x: lerp(anchor.x, gx2, ge), y: lerp(anchor.y, gy2, ge) };
+      var dist = Math.hypot(gx2 - anchor.x, gy2 - anchor.y);
+      s.thin = clamp(1 / Math.sqrt(Math.max(1, dist / s.L0)), 0.42, 1);
+    }
+    var NP = s.pts.length;
+    var slackEff = lerp(s.slack, 1.02, crowdFirm * 0.8);
+    var totalRest = clamp(Math.hypot(tipTarget.x - anchor.x, tipTarget.y - anchor.y) * slackEff, 20, 460);
+    var segRest = totalRest / (NP - 1);
+    var axisX = tipTarget.x - anchor.x, axisY = tipTarget.y - anchor.y;
+    var axisL = Math.max(1, Math.hypot(axisX, axisY));
+    for (var j = 1; j < NP; j++){
+      var pt = s.pts[j], u = j / (NP - 1);
+      var vx = (pt.x - pt.px) * 0.86, vy = (pt.y - pt.py) * 0.86;
+      pt.px = pt.x; pt.py = pt.y;
+      var ax = 0, ay = 300 * s.sag * (1 - 0.7*crowdFirm) * Math.sin(Math.PI * u);
+      if (!REDUCED){
+        var wob = Math.sin(t*s.waveSpeed + s.phase + u*5.2) * s.waveAmp * 900 *
+                  (1 - 0.65*crowdFirm) * Math.sin(Math.PI * u);
+        var curlPush = s.curl * 1400 * (1 - 0.5*crowdFirm) * Math.sin(Math.PI * u);
+        ax += (-axisY / axisL) * (wob + curlPush);
+        ay += (axisX / axisL) * (wob + curlPush);
+      }
+      pt.x += vx + ax * dt * dt;
+      pt.y += vy + ay * dt * dt;
+    }
+    for (var iter = 0; iter < 3; iter++){
+      s.pts[0].x = anchor.x; s.pts[0].y = anchor.y;
+      s.pts[NP-1].x = tipTarget.x; s.pts[NP-1].y = tipTarget.y;
+      for (var k = 0; k < NP - 1; k++){
+        var a = s.pts[k], b = s.pts[k+1];
+        var ddx = b.x - a.x, ddy = b.y - a.y;
+        var dd = Math.max(0.001, Math.hypot(ddx, ddy));
+        var diff = (dd - segRest) / dd;
+        if (k === 0){ b.x -= ddx*diff; b.y -= ddy*diff; }
+        else if (k === NP - 2){ a.x += ddx*diff; a.y += ddy*diff; }
+        else {
+          a.x += ddx*diff*0.5; a.y += ddy*diff*0.5;
+          b.x -= ddx*diff*0.5; b.y -= ddy*diff*0.5;
+        }
+      }
+    }
+    s.pts[0].x = anchor.x; s.pts[0].y = anchor.y;
+    s.pts[NP-1].x = tipTarget.x; s.pts[NP-1].y = tipTarget.y;
+  }
+};
+
+/* Spider-Man, web only: threads shoot from the facing edge and stick
+   to the cursor, cross-rings sagging between them. No tentacles —
+   idle, reaching or grabbing. Touching bursts a web ring (splash),
+   and a small web ring stays around the finger while it is held. */
+Stage.prototype.drawWebNet = function(t){
+  if (this.type !== "spidey") return;
+  var targets = this.tentDown.length ? this.tentDown.slice(0, 3)
+              : (this.tentHover ? [this.tentHover] : []);
+  var self = this;
+  targets.forEach(function(p){
+    var strength = self.tentDown.length ? 1 : self.tentHoverS;
+    if (strength < 0.16) return;
+    var alpha = clamp((strength - 0.16) / 0.84, 0, 1);
+    var ctx = self.ctx, c = self.center();
+    var baseEdge = self.edgeToward(p.x, p.y, 0, 2);
+    var dist = Math.hypot(p.x - baseEdge.x, p.y - baseEdge.y);
+    var sagAmt = (self.tentDown.length ? 0.025 : 0.05) * dist;
+    var threads = [];
+    for (var i = 0; i < 9; i++){
+      var a = self.edgeToward(p.x, p.y, (i - 4) * 24, 2);
+      var pts = [];
+      for (var j = 0; j <= 10; j++){
+        var f = j / 10;
+        pts.push({ x: lerp(a.x, p.x, f),
+                   y: lerp(a.y, p.y, f) + Math.sin(f * Math.PI) * sagAmt });
+      }
+      threads.push(pts);
+    }
+    function strokePath(pts, width, style, ox, oy){
+      ctx.strokeStyle = style; ctx.lineWidth = width;
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath();
+      pts.forEach(function(pt, j){ if (j === 0) ctx.moveTo(pt.x + (ox||0), pt.y + (oy||0)); else ctx.lineTo(pt.x + (ox||0), pt.y + (oy||0)); });
+      ctx.stroke();
+    }
+    ctx.save(); ctx.globalAlpha = alpha;
+    /* shadow copy dropped down-right, so the net hangs in 3D space */
+    threads.forEach(function(pts){ strokePath(pts, 3.4, "rgba(15,23,42,.20)", 2.5, 3.5); });
+    [0.26, 0.44, 0.62, 0.8, 0.92].forEach(function(f){
+      var ring = threads.map(function(pts){
+        var idx = f * 10, i0 = Math.floor(idx), fr = idx - i0;
+        var a = pts[i0], b = pts[Math.min(10, i0 + 1)];
+        return { x: lerp(a.x, b.x, fr), y: lerp(a.y, b.y, fr) };
+      });
+      var sagged = [ring[0]];
+      for (var i = 1; i < ring.length; i++){
+        var mx = (ring[i-1].x + ring[i].x) / 2, my = (ring[i-1].y + ring[i].y) / 2;
+        sagged.push({ x: mx + (c.x - mx) * 0.08, y: my + (c.y - my) * 0.08 + 2 });
+        sagged.push(ring[i]);
+      }
+      strokePath(sagged, 2.8, "rgba(15,23,42,.18)");
+      strokePath(sagged, 1.5, "rgba(255,255,255,.95)");
+    });
+    threads.forEach(function(pts){ strokePath(pts, 1.9, "rgba(255,255,255,.97)"); });
+    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "rgba(15,23,42,.35)"; ctx.lineWidth = 1.2;
+    threads.forEach(function(pts){
+      ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, 2.6, 0, 6.29); ctx.fill(); ctx.stroke();
+    });
+    ctx.beginPath(); ctx.arc(p.x, p.y, 6 + 3 * strength, 0, 6.29); ctx.fill(); ctx.stroke();
+    for (var dI = 0; dI < 5; dI++){
+      var a2 = dI / 5 * 6.28 + 0.6;
+      ctx.beginPath();
+      ctx.arc(p.x + Math.cos(a2) * 9, p.y + Math.sin(a2) * 8, 1.8, 0, 6.29);
+      ctx.fill();
+    }
+    ctx.restore();
+    if (self.tentDown.length){
+      /* web ring around the touching finger for as long as it is held */
+      self.drawWebRingShape(p.x, p.y,
+        27 + (REDUCED ? 0 : Math.sin(t * 5) * 3), 0.92,
+        REDUCED ? 0.4 : t * 0.55);
+    }
+  });
+};
+
+
+/* one web ring: eight spokes with sagging cross-rings between them */
+Stage.prototype.drawWebRingShape = function(cx, cy, R, alpha, rot){
+  if (R < 4 || alpha <= 0) return;
+  var ctx = this.ctx, SPOKES = 8;
+  function ringPath(frac){
+    ctx.beginPath();
+    for (var i = 0; i < SPOKES; i++){
+      var a1 = rot + i / SPOKES * Math.PI * 2;
+      var a2 = rot + (i + 1) / SPOKES * Math.PI * 2;
+      var x1 = cx + Math.cos(a1) * R * frac, y1 = cy + Math.sin(a1) * R * frac;
+      var x2 = cx + Math.cos(a2) * R * frac, y2 = cy + Math.sin(a2) * R * frac;
+      var am = (a1 + a2) / 2, rm = R * frac * 0.8;
+      if (i === 0) ctx.moveTo(x1, y1);
+      ctx.quadraticCurveTo(cx + Math.cos(am) * rm, cy + Math.sin(am) * rm, x2, y2);
+    }
+    ctx.closePath();
+  }
+  function spokesPath(){
+    ctx.beginPath();
+    for (var i = 0; i < SPOKES; i++){
+      var a = rot + i / SPOKES * Math.PI * 2;
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+    }
+  }
+  ctx.save(); ctx.globalAlpha = alpha;
+  /* tilted plane: the ring is seen at an angle, in 3D */
+  ctx.translate(cx, cy); ctx.scale(1, 0.84); ctx.translate(-cx, -cy);
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  var passes = [["rgba(15,23,42,.28)", 3.6], ["rgba(255,255,255,.97)", 1.9]];
+  passes.forEach(function(pass){
+    ctx.strokeStyle = pass[0]; ctx.lineWidth = pass[1];
+    spokesPath(); ctx.stroke();
+    [0.34, 0.58, 0.82, 1].forEach(function(f){ ringPath(f); ctx.stroke(); });
+  });
+  ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "rgba(15,23,42,.35)"; ctx.lineWidth = 1.1;
+  ctx.beginPath(); ctx.arc(cx, cy, Math.max(2.4, R * 0.07), 0, 6.29); ctx.fill(); ctx.stroke();
+  ctx.restore();
+};
+
+/* the expanding web ring every Spider-Man touch bursts out */
+Stage.prototype.drawWebRings = function(t){
+  var self = this;
+  this.webRings.forEach(function(r){
+    var ease = 1 - Math.pow(1 - r.t, 3);
+    var R = 14 + ease * 118 * r.power;
+    var alpha = (1 - r.t) * 0.95;
+    var rot = r.seed + (REDUCED ? 0 : r.t * 0.35);
+    self.drawWebRingShape(r.x, r.y, R, alpha, rot);
+    self.drawWebRingShape(r.x, r.y, R * 0.62, alpha * 0.5, rot + 0.2);
+  });
+};
+
+/* Electric idle: sparks only — little jagged arcs flickering around
+   the edge, nothing reaching out */
+Stage.prototype.drawElectricSparks = function(t){
+  if (REDUCED) return;
+  var ctx = this.ctx;
+  for (var i = 0; i < 7; i++){
+    var slot = Math.floor(t * 7) + i * 13;
+    var h = Math.sin(slot * 12.9898) * 43758.5453; h -= Math.floor(h);
+    if (h < 0.45) continue;
+    var h2 = Math.sin(slot * 78.233) * 12543.123; h2 -= Math.floor(h2);
+    var e = this.edgeAtAngle(h2 * Math.PI * 2, 2);
+    var dir = Math.atan2(e.ny, e.nx), len = 10 + h * 17;
+    var pts = [{ x:e.x, y:e.y }];
+    for (var j = 1; j <= 4; j++){
+      var u = j / 4;
+      var jitter = (Math.random() - 0.5) * 9 * Math.sin(Math.PI * u);
+      pts.push({
+        x: e.x + Math.cos(dir) * len * u - Math.sin(dir) * jitter,
+        y: e.y + Math.sin(dir) * len * u + Math.cos(dir) * jitter
+      });
+    }
+    ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 9;
+    ctx.strokeStyle = "rgba(56,189,248,.9)"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    pts.forEach(function(pt, k){ if (k === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(240,249,255,.95)"; ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    pts.forEach(function(pt, k){ if (k === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+    ctx.stroke();
+    ctx.restore();
+    var tip = pts[pts.length - 1];
+    this.drawMini("spark", tip.x, tip.y, 2.2, "#e0f2fe", t * 3 + i);
+  }
+};
+
+/* Electric reaching: flowing sine waves plus a jagged bolt from the
+   facing edge to the cursor, and wave rings pulsing out of the pill.
+   This replaces the tentacles entirely. */
+Stage.prototype.drawElectricWaves = function(t){
+  var ctx = this.ctx, c = this.center(), self = this;
+  var down = this.tentDown.length > 0;
+  var targets = down ? this.tentDown.slice(0, 3)
+              : (this.tentHover ? [this.tentHover] : []);
+  var strength = down ? 1 : this.tentHoverS;
+  if (!targets.length || strength < 0.16) return;
+  var tt = REDUCED ? 0 : t;
+  /* wave rings pulsing out of the button */
+  if (!REDUCED){
+    for (var k = 0; k < 3; k++){
+      var phase = (t * 0.85 + k / 3) % 1;
+      var pad = 6 + phase * (down ? 52 : 42);
+      ctx.save();
+      ctx.globalAlpha = (1 - phase) * 0.42 * strength;
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4;
+      ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 10;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(c.x - this.bw/2 - pad, c.y - this.bh/2 - pad,
+                                       this.bw + pad * 2, this.bh + pad * 2, this.bh/2 + pad);
+      else ctx.rect(c.x - this.bw/2 - pad, c.y - this.bh/2 - pad, this.bw + pad * 2, this.bh + pad * 2);
+      ctx.stroke(); ctx.restore();
+    }
+  }
+  targets.forEach(function(p){
+    var base = self.edgeToward(p.x, p.y, 0, 2);
+    var dx = p.x - base.x, dy = p.y - base.y;
+    var dist = Math.max(1, Math.hypot(dx, dy));
+    var ux = dx / dist, uy = dy / dist, px = -uy, py = ux;
+    var amp = (5 + 13 * strength) * (down ? 1.3 : 1);
+    /* three travelling sine waves flowing toward the cursor */
+    for (var w = 0; w < 3; w++){
+      var wAmp = amp * (1 - w * 0.26);
+      ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.globalAlpha = strength * (0.85 - w * 0.22);
+      ctx.strokeStyle = w === 0 ? "#7dd3fc" : "#38bdf8";
+      ctx.lineWidth = 3.2 - w * 0.9;
+      ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 11;
+      ctx.beginPath();
+      for (var j = 0; j <= 26; j++){
+        var u = j / 26;
+        var off = Math.sin(u * 9 - tt * 14 + w * 2.1) * wAmp * Math.sin(Math.PI * u);
+        var x = base.x + dx * u + px * off, y = base.y + dy * u + py * off;
+        if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke(); ctx.restore();
+    }
+    /* one jagged lightning bolt riding the waves */
+    ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 12;
+    var bolt = [];
+    for (var b = 0; b <= 7; b++){
+      var bu = b / 7;
+      var jit = REDUCED ? Math.sin(bu * 17) * 5
+                        : (Math.random() - 0.5) * (6 + 13 * strength) * Math.sin(Math.PI * bu);
+      bolt.push({ x: base.x + dx * bu + px * jit, y: base.y + dy * bu + py * jit });
+    }
+    ctx.strokeStyle = "rgba(56,189,248,.85)"; ctx.lineWidth = 3.4;
+    ctx.beginPath();
+    bolt.forEach(function(pt, i2){ if (i2 === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(240,249,255,.97)"; ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    bolt.forEach(function(pt, i2){ if (i2 === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+    ctx.stroke();
+    ctx.restore();
+    if (down){
+      /* jagged electric ring around the touching finger */
+      var R = 23 + (REDUCED ? 0 : Math.sin(t * 9) * 3.5);
+      ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 12;
+      ctx.strokeStyle = "rgba(125,211,252,.95)"; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (var aI = 0; aI <= 16; aI++){
+        var a = aI / 16 * Math.PI * 2 + (REDUCED ? 0 : t * 1.6);
+        var rr = R * (REDUCED ? 1 : 0.86 + Math.random() * 0.3);
+        var rx = p.x + Math.cos(a) * rr, ry = p.y + Math.sin(a) * rr;
+        if (aI === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+      }
+      ctx.closePath(); ctx.stroke(); ctx.restore();
+      if (!REDUCED && Math.random() < 0.5)
+        self.drawMini("spark", p.x + rand(-14, 14), p.y + rand(-14, 14), 2.6, "#e0f2fe", t * 4);
+    }
+  });
+};
+
+/* the shockwave ring an Electric touch sends out */
+Stage.prototype.drawShockWaves = function(t){
+  var ctx = this.ctx;
+  this.shockWaves.forEach(function(r){
+    var ease = 1 - Math.pow(1 - r.t, 3);
+    [[1, 0.9], [0.66, 0.5]].forEach(function(layer){
+      var R = (16 + ease * 132 * r.power) * layer[0];
+      ctx.save();
+      ctx.globalAlpha = (1 - r.t) * layer[1];
+      ctx.translate(r.x, r.y); ctx.scale(1, 0.8); ctx.translate(-r.x, -r.y); /* 3D tilted plane */
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 12;
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3.2 * (1 - r.t) + 0.8;
+      ctx.beginPath();
+      for (var i = 0; i <= 30; i++){
+        var a = i / 30 * Math.PI * 2;
+        var rr = R * (1 + 0.12 * Math.sin(a * 7 + r.seed * 9) + 0.07 * Math.sin(a * 13 - r.seed * 5));
+        var x = r.x + Math.cos(a) * rr, y = r.y + Math.sin(a) * rr;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath(); ctx.stroke();
+      ctx.strokeStyle = "rgba(240,249,255,.9)"; ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
+    });
+  });
+};
+
+
+/* Lava reacts: the nearer the cursor, the hotter it glows */
+Stage.prototype.drawLavaHeat = function(t){
+  var down = this.tentDown.length > 0;
+  var strength = down ? 1 : this.tentHoverS;
+  if (strength < 0.04) return;
+  var ctx = this.ctx, c = this.center();
+  var flicker = REDUCED ? 1 : 0.9 + 0.1 * Math.sin(t * 7.3) + 0.06 * Math.sin(t * 13.7);
+  var R = (this.bw * 0.72) * (0.75 + 0.45 * strength);
+  var grad = ctx.createRadialGradient(c.x, c.y, 10, c.x, c.y, R);
+  grad.addColorStop(0, "rgba(255,140,30," + (0.34 * strength * flicker).toFixed(3) + ")");
+  grad.addColorStop(0.55, "rgba(249,115,22," + (0.18 * strength * flicker).toFixed(3) + ")");
+  grad.addColorStop(1, "rgba(249,115,22,0)");
+  ctx.save();
+  ctx.fillStyle = grad;
+  ctx.beginPath(); ctx.ellipse(c.x, c.y, R, R * 0.52, 0, 0, 6.29); ctx.fill();
+  if (!REDUCED){
+    for (var k = 0; k < 2; k++){
+      var phase = (t * 0.7 + k / 2) % 1;
+      var pad = 5 + phase * 40 * strength;
+      ctx.globalAlpha = (1 - phase) * 0.4 * strength;
+      ctx.strokeStyle = "#fb923c"; ctx.lineWidth = 2.6;
+      ctx.shadowColor = "#f97316"; ctx.shadowBlur = 12;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(c.x - this.bw/2 - pad, c.y - this.bh/2 - pad,
+                                       this.bw + pad * 2, this.bh + pad * 2, this.bh/2 + pad);
+      else ctx.rect(c.x - this.bw/2 - pad, c.y - this.bh/2 - pad, this.bw + pad * 2, this.bh + pad * 2);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+};
+
+/* Frost reacts: an icy halo and detached snow sparkles blooming
+   over the button as the cursor nears — no tentacles, no strands,
+   no chains, nothing reaching out to the cursor. The snowflake
+   cursor trail and ring stay as its cursor animation. */
+Stage.prototype.drawFrost = function(t){
+  var down = this.tentDown.length > 0;
+  var strength = down ? 1 : this.tentHoverS;
+  if (strength < 0.04) return;
+  var ctx = this.ctx, c = this.center();
+  var target = down ? this.tentDown[0] : this.tentHover;
+  /* icy halo around the button, brighter as the cursor nears */
+  var R = this.bw * 0.72 * (0.75 + 0.45 * strength);
+  var grad = ctx.createRadialGradient(c.x, c.y, 10, c.x, c.y, R);
+  grad.addColorStop(0, "rgba(186,230,253," + (0.30 * strength).toFixed(3) + ")");
+  grad.addColorStop(0.55, "rgba(125,211,252," + (0.16 * strength).toFixed(3) + ")");
+  grad.addColorStop(1, "rgba(125,211,252,0)");
+  ctx.save();
+  ctx.fillStyle = grad;
+  ctx.beginPath(); ctx.ellipse(c.x, c.y, R, R * 0.52, 0, 0, 6.29); ctx.fill();
+  ctx.restore();
+  /* detached frost sparkles blooming over the face, leaning a
+     little toward the cursor side — snow stars only, unconnected */
+  var leanX = 0, leanY = 0;
+  if (target){
+    leanX = clamp((target.x - c.x) / 220, -1, 1);
+    leanY = clamp((target.y - c.y) / 160, -1, 1);
+  }
+  var count = Math.round(10 + 26 * strength);
+  for (var i = 0; i < count; i++){
+    var seed = i * 12.9898 + this.phase * 7.13;
+    var fx = ((Math.sin(seed) * 43758.5453) % 1 + 1) % 1;
+    var fy = ((Math.sin(seed * 1.7 + 2.3) * 28001.8384) % 1 + 1) % 1;
+    var x = c.x + (fx - 0.5) * this.bw * 0.96 + leanX * 14 * strength;
+    var y = c.y + (fy - 0.5) * this.bh * 1.5 + leanY * 8 * strength;
+    if (!REDUCED){
+      x += Math.sin(t * 0.9 + i * 1.7) * 3;
+      y += Math.cos(t * 0.7 + i * 2.3) * 2.5;
+    }
+    var tw = REDUCED ? 0.8 : 0.35 + 0.65 * Math.abs(Math.sin(t * 2.2 + i * 1.93));
+    ctx.save();
+    ctx.globalAlpha = strength * tw * 0.95;
+    ctx.shadowColor = "#7dd3fc"; ctx.shadowBlur = 6;
+    this.drawMini("star", x, y, 1.6 + (i % 4) * 0.7,
+                  i % 3 ? "#e0f2fe" : "#ffffff", REDUCED ? 0 : t * 0.6 + i);
+    ctx.restore();
+  }
+};
+
+/* Galaxy reacts: a gravity swirl of stars around the button,
+   tightening and spinning faster as the cursor nears */
+Stage.prototype.drawGravity = function(t){
+  var down = this.tentDown.length > 0;
+  var strength = down ? 1 : this.tentHoverS;
+  if (strength < 0.1) return;
+  var ctx = this.ctx, c = this.center();
+  var spin = REDUCED ? 0.6 : t * (0.7 + 1.5 * strength);
+  ctx.save();
+  for (var i = 0; i < 44; i++){
+    var u = i / 44;
+    var ang = spin + u * Math.PI * 5.2;
+    var rad = (0.35 + u * 0.85) * (1 - 0.22 * strength);
+    var x = c.x + Math.cos(ang) * rad * this.bw * 0.62;
+    var y = c.y + Math.sin(ang) * rad * this.bh * 1.05;
+    var depthF = 0.65 + 0.6 * (Math.sin(ang) * 0.5 + 0.5); /* front of the swirl is nearer */
+    var size = (1 + (1 - u) * 2.2) * depthF;
+    ctx.globalAlpha = strength * (0.25 + 0.7 * (1 - u)) * depthF;
+    this.drawMini("star", x, y, size, this.cfg.colors[i % this.cfg.colors.length], ang);
+  }
+  ctx.restore();
+};
+
+/* Fire: flame tongues licking along the top edge, leaning and
+   growing toward the cursor as it nears */
+Stage.prototype.drawFlames = function(t){
+  var ctx = this.ctx, c = this.center();
+  var down = this.tentDown.length > 0;
+  var strength = down ? 1 : this.tentHoverS;
+  var target = down ? this.tentDown[0] : this.tentHover;
+  var lean = target ? clamp((target.x - c.x) / 200, -1, 1) * (0.35 + 0.65 * strength) : 0;
+  var tt = REDUCED ? 2.2 : t;
+  var N = 11;
+  for (var layer = 0; layer < 2; layer++){ /* back flames taller and darker, front flames bright: 3D depth */
+  for (var i = 0; i < N; i++){
+    var u = i / (N - 1);
+    var fx = c.x - this.bw/2 + 18 + u * (this.bw - 36) + (layer === 0 ? 7 : 0);
+    var edgeY = c.y - this.bh/2 + Math.pow(Math.abs(u - 0.5) * 2, 2) * 14 + 6;
+    var flick = REDUCED ? 0.75 : 0.72 + 0.28 * Math.sin(tt * 9 + i * 2.4) * Math.sin(tt * 5.3 + i * 1.1);
+    var hgt = (20 + 15 * Math.sin(Math.PI * u)) * flick * (0.8 + 0.55 * strength) * (layer === 0 ? 1.26 : 1);
+    var wid = (13 + 6 * Math.sin(Math.PI * u)) * (layer === 0 ? 1.18 : 1);
+    var tipX = fx + lean * hgt * 0.55 + (REDUCED ? 0 : Math.sin(tt * 7 + i * 1.7) * 3);
+    var tipY = edgeY - hgt;
+    var grad = ctx.createLinearGradient(fx, edgeY, tipX, tipY);
+    grad.addColorStop(0, layer === 0 ? "rgba(127,29,29,.92)" : "rgba(220,38,38,.92)");
+    grad.addColorStop(0.55, layer === 0 ? "rgba(185,28,28,.92)" : "rgba(249,115,22,.92)");
+    grad.addColorStop(1, layer === 0 ? "rgba(234,88,12,.95)" : "rgba(251,191,36,.95)");
+    ctx.save(); ctx.globalAlpha = layer === 0 ? 0.55 : 1;
+    ctx.shadowColor = "rgba(249,115,22,.8)"; ctx.shadowBlur = 12;
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(fx - wid/2, edgeY);
+    ctx.quadraticCurveTo(fx - wid * 0.42, edgeY - hgt * 0.55, tipX, tipY);
+    ctx.quadraticCurveTo(fx + wid * 0.42, edgeY - hgt * 0.55, fx + wid/2, edgeY);
+    ctx.quadraticCurveTo(fx, edgeY + 5, fx - wid/2, edgeY);
+    ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0;
+    if (layer === 0){ ctx.restore(); continue; } /* bright core only on the front flames */
+    ctx.fillStyle = "rgba(254,240,138,.9)";
+    ctx.beginPath();
+    ctx.moveTo(fx - wid * 0.24, edgeY);
+    ctx.quadraticCurveTo(fx - wid * 0.2, edgeY - hgt * 0.34, fx + lean * hgt * 0.3, edgeY - hgt * 0.58);
+    ctx.quadraticCurveTo(fx + wid * 0.2, edgeY - hgt * 0.34, fx + wid * 0.24, edgeY);
+    ctx.quadraticCurveTo(fx, edgeY + 4, fx - wid * 0.24, edgeY);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  }
+};
+
+/* Water: ripples spreading from the cursor as it nears or presses */
+Stage.prototype.drawRipples = function(t){
+  var down = this.tentDown.length > 0;
+  var strength = down ? 1 : this.tentHoverS;
+  if (strength < 0.05) return;
+  var ctx = this.ctx;
+  var targets = down ? this.tentDown.slice(0, 3) : (this.tentHover ? [this.tentHover] : []);
+  targets.forEach(function(p){
+    for (var k = 0; k < 3; k++){
+      var phase = REDUCED ? 0.35 + k * 0.25 : (t * 0.75 + k / 3) % 1;
+      var R = 12 + phase * (down ? 74 : 56);
+      ctx.save();
+      ctx.globalAlpha = (1 - phase) * 0.55 * strength;
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.6;
+      ctx.shadowColor = "rgba(14,165,233,.7)"; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, R, R * 0.62, 0, 0, 6.29); ctx.stroke();
+      ctx.strokeStyle = "rgba(236,254,255,.9)"; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, R * 0.94, R * 0.58, 0, 0, 6.29); ctx.stroke();
+      ctx.restore();
+    }
+  });
+};
+
+Stage.prototype.drawReach = function(t){
+  var self = this;
+  var tt = REDUCED ? 0 : t;
+  if (this.type === "spidey"){ this.drawWebNet(t); this.drawWebRings(t); return; }
+  if (this.type === "electric"){
+    this.drawElectricSparks(t);
+    this.drawElectricWaves(t);
+    this.drawShockWaves(t);
+    return;
+  }
+  if (this.type === "lava"){ this.drawLavaHeat(t); return; }
+  if (this.type === "ice"){ this.drawFrost(t); return; }
+  if (this.type === "galaxy"){ this.drawGravity(t); return; }
+  if (this.type === "fire"){ this.drawFlames(t); return; }
+  if (this.type === "water"){ this.drawRipples(t); return; }
+  if (!this.cfg.tentacle) return;
+  /* idle feelers forming and retracting around the whole edge */
+  if (this.idleAmt > 0.03){
+    this.feelers.forEach(function(f, i){
+      var env;
+      if (REDUCED) env = (i % 3 === 0) ? 0.55 : 0;
+      else {
+        var cyc = ((t + f.phase) % f.period) / f.period;
+        if (cyc > 0.62) env = 0;
+        else {
+          var x = cyc / 0.62;
+          var up = clamp(x / 0.32, 0, 1); up = up*up*(3 - 2*up);
+          var dn = clamp((x - 0.66) / 0.34, 0, 1); dn = dn*dn*(3 - 2*dn);
+          env = up * (1 - dn);
+        }
+      }
+      env *= self.idleAmt * (1 + self.flare * 0.7);
+      if (env < 0.03) return;
+      var ang = f.ang + (REDUCED ? 0 : Math.sin(t*0.35 + f.phase) * 0.14);
+      var e = self.edgeAtAngle(ang, 5);
+      var out = Math.atan2(e.ny, e.nx) + (REDUCED ? 0 : Math.sin(t*1.1 + f.phase*2) * 0.16 * env);
+      var len = f.len * env * (REDUCED ? 1 : 0.9 + 0.1 * Math.sin(t*2.3 + f.phase));
+      if (len < 3) return;
+      var r0 = Math.max(0.7, f.r * (0.35 + 0.65 * env) * Math.min(1, self.idleAmt * 1.6 + 0.2));
+      var pts = self.limbPoints(e.x, e.y, out, len, f.curl, f.phase, tt, 4);
+      var color = self.strandColor(Math.cos(ang) < 0 ? -1 : 1);
+      self.drawStrand(pts, r0, 0.32, color, f.phase, tt);
+      if (env > 0.72 && f.len > 24){ /* the long ones fork at the tip */
+        var tip = pts[pts.length - 1], prev = pts[pts.length - 2];
+        var dir = Math.atan2(tip.y - prev.y, tip.x - prev.x);
+        var fork = self.limbPoints(tip.x, tip.y, dir + (i % 2 ? 0.6 : -0.6),
+                                    len * 0.32, f.curl * 1.2, f.phase + 2, tt, 2);
+        self.drawStrand(fork, 0.65, 0.25, color, f.phase + 2, tt);
+      }
+    });
+    /* every ~11s one long explorer tendril probes the air */
+    if (!REDUCED){
+      var et = t + 4.5, cyc2 = Math.floor(et / 11), ph = et % 11;
+      if (ph < 4.4){
+        var hash = function(n){ var s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); };
+        var upE = clamp(ph / 1.15, 0, 1); upE = upE*upE*(3 - 2*upE);
+        var dnE = clamp((ph - 3.1) / 1.3, 0, 1); dnE = dnE*dnE*(3 - 2*dnE);
+        var envE = upE * (1 - dnE) * this.idleAmt;
+        if (envE > 0.02){
+          var angE = -Math.PI/2 + (hash(cyc2*3 + 1) - 0.5) * 2.5;
+          var eE = this.edgeAtAngle(angE, 5);
+          var outE = Math.atan2(eE.ny, eE.nx) + Math.sin(t*1.4 + cyc2*2) * 0.18 * envE;
+          var lenE = (52 + hash(cyc2*3 + 2) * 32) * envE;
+          if (lenE > 4){
+            var swell = Math.min(1, envE * 1.5);
+            var colorE = this.strandColor(Math.cos(angE) < 0 ? -1 : 1);
+            var ptsE = this.limbPoints(eE.x, eE.y, outE, lenE,
+                                       (hash(cyc2*3 + 3) - 0.5) * 2.4, cyc2 * 1.7, tt, 7);
+            this.drawStrand(ptsE, 4.6 * swell, 0.38, colorE, cyc2 * 1.7, tt);
+            if (envE > 0.5){
+              var tipE = ptsE[ptsE.length - 1], prevE = ptsE[ptsE.length - 2];
+              var dirE = Math.atan2(tipE.y - prevE.y, tipE.x - prevE.x);
+              this.drawStrand(this.limbPoints(tipE.x, tipE.y, dirE + 0.55, lenE * 0.22, 1.3, cyc2 + 1, tt, 2),
+                              0.8, 0.26, colorE, cyc2 + 1, tt);
+              this.drawStrand(this.limbPoints(tipE.x, tipE.y, dirE - 0.55, lenE * 0.18, -1.3, cyc2 + 2, tt, 2),
+                              0.7, 0.24, colorE, cyc2 + 2, tt);
+            }
+          }
+        }
+      }
+    }
+  }
+  /* reaching fan: thirteen tendrils sprouting along the facing edge */
+  var hover = this.tentHover;
+  var hoverLocal = hover ? this.stageToLocal(hover.x, hover.y) : null;
+  var hoverInside = hoverLocal &&
+    Math.abs(hoverLocal.x) < this.bw/2 && Math.abs(hoverLocal.y) < this.bh/2;
+  if (hover && !hoverInside && !this.tentDown.length && this.tentHoverS > 0.04){
+    var amount = clamp(this.tentHoverS * 1.15, 0, 1);
+    amount = amount*amount*(3 - 2*amount);
+    var base = this.edgeToward(hover.x, hover.y, 0, 6);
+    var dist = Math.hypot(hover.x - base.x, hover.y - base.y);
+    var len = Math.min(Math.max(0, dist - 10), 148) * amount *
+              (REDUCED ? 1 : 0.92 + 0.08 * Math.sin(t*3 + this.phase)) + this.flare * 22;
+    if (len >= 4){
+      var baseAng = Math.atan2(base.ny, base.nx);
+      var toM = Math.atan2(hover.y - base.y, hover.x - base.x);
+      var ang = baseAng + Math.atan2(Math.sin(toM - baseAng), Math.cos(toM - baseAng)) * 0.78;
+      var FAN = 13;
+      for (var i = 0; i < FAN; i++){
+        var u = (i - (FAN - 1) / 2) / ((FAN - 1) / 2);
+        var a = this.edgeToward(hover.x, hover.y, u * 58, 6);
+        var angI = ang + u * 0.5 + (REDUCED ? 0 : Math.sin(t*2.2 + i*1.7) * 0.05);
+        var uneven = 0.42 + 0.58 * Math.abs(Math.sin(i*12.9898) * 0.5 + Math.sin(i*4.7 + 1.3) * 0.5);
+        var lenI = len * (1 - Math.abs(u) * 0.34) * uneven;
+        var r0 = ((1 - Math.abs(u)) * 8.2 + 2.4) * amount + 0.6;
+        var curlI = Math.sin(i*2.63 + 0.7) * 0.95;
+        var pts = this.limbPoints(a.x, a.y, angI, lenI, curlI, i*1.37 + this.phase, tt, 5);
+        this.drawStrand(pts, r0, 0.42, this.strandColor(u < 0 ? -1 : 1), i*1.37 + this.phase, tt);
+      }
+    }
+  }
+  /* the grab: strands latched around the cursor */
+  this.grabStrands.forEach(function(s){
+    self.drawStrand(s.pts, s.base * s.thin, s.tip, self.strandColor(s.side), s.phase, tt);
+  });
+};
+
+Stage.prototype.ambient = function(c){
+  var x = c.x + rand(-this.bw/2 + 24, this.bw/2 - 24);
+  if (this.type === "lava"){
+    this.particles.push({ x:x, y:c.y - this.bh/2 + 4, vx:rand(-14,14), vy:rand(-70,-30),
+      life:0, max:rand(.8,1.6), size:rand(1.6,3.4), color:pick(this.cfg.colors), shape:"ember", rot:0, vr:0, ambient:true });
+    if (Math.random() < .35) this.particles.push({ x:x, y:c.y + this.bh/2 - 2, vx:0, vy:rand(10,30),
+      life:0, max:rand(.7,1.1), size:rand(3,5.5), color:"#f97316", shape:"blob", rot:0, vr:0, ambient:true });
+  } else if (this.type === "honey"){
+    this.particles.push({ x:c.x + rand(-52,52), y:c.y + this.bh/2 - 6, vx:0, vy:rand(3,9),
+      life:0, max:rand(1.9,2.8), size:rand(5,8.5), color:pick(["#f59e0b","#fbbf24","#d97706"]), shape:"blob", rot:0, vr:0, ambient:true });
+  } else if (this.type === "ink"){
+    this.particles.push({ x:x, y:c.y + this.bh/2 - 2, vx:0, vy:rand(16,34),
+      life:0, max:rand(.6,1), size:rand(2,3.6), color:"#1b2350", shape:"inkdrop", rot:0, vr:0, ambient:true });
+  } else if (this.type === "slime"){
+    this.particles.push({ x:x, y:c.y + rand(0, this.bh/2 - 6), vx:rand(-5,5), vy:rand(-24,-12),
+      life:0, max:rand(1.4,2.3), size:rand(3,7), color:"#dcfce7", shape:"bubble", rot:0, vr:0, ambient:true });
+  } else if (this.type === "ice"){
+    this.particles.push({ x:x, y:c.y - this.bh/2 + rand(-4,8), vx:rand(-10,10), vy:rand(6,20),
+      life:0, max:rand(.8,1.5), size:rand(1.4,2.8), color:"#e0f2fe", shape:"star", rot:rand(0,3), vr:rand(-2,2), ambient:true });
+  } else if (this.type === "galaxy"){
+    var a = rand(0, Math.PI*2);
+    this.particles.push({ x:c.x + Math.cos(a)*this.bw/2, y:c.y + Math.sin(a)*this.bh/2,
+      vx:rand(-16,16), vy:rand(-22,-6), life:0, max:rand(1,1.9), size:rand(1.4,3),
+      color:pick(this.cfg.colors), shape:"star", rot:rand(0,3), vr:rand(-3,3), ambient:true });
+  } else if (this.type === "electric"){
+    /* idle sparks only: popping off the edge, nothing reaching out */
+    for (var si2 = 0; si2 < 2; si2++){
+      var e2 = this.edgeAtAngle(rand(0, Math.PI * 2), 0);
+      this.particles.push({ x:e2.x, y:e2.y, vx:e2.nx * rand(24, 70) + rand(-16, 16),
+        vy:e2.ny * rand(24, 70) + rand(-16, 16),
+        life:0, max:rand(.22,.45), size:rand(1.6,2.8), color:pick(this.cfg.colors), shape:"spark", rot:rand(0,3), vr:0, ambient:true });
+    }
+  } else if (this.type === "fire"){
+    this.particles.push({ x:x, y:c.y - this.bh/2 + 2, vx:rand(-18,18), vy:rand(-95,-45),
+      life:0, max:rand(.45,.85), size:rand(3,6), color:pick(this.cfg.colors), shape:"flame", rot:0, vr:0, ambient:true });
+  } else if (this.type === "water"){
+    this.particles.push({ x:x, y:c.y + rand(0, this.bh/2 - 6), vx:rand(-6,6), vy:rand(-30,-16),
+      life:0, max:rand(1.2,2), size:rand(2.5,5.5), color:"#ecfeff", shape:"bubble", rot:0, vr:0, ambient:true });
+  } else { /* carnage / anti / spidey: a slow themed mote (white for Spider-Man) */
+    this.particles.push({ x:x, y:c.y + this.bh/2 - 4, vx:rand(-8,8), vy:rand(-26,-12),
+      life:0, max:rand(1,1.8), size:rand(1.8,3.4),
+      color:this.type === "spidey" ? "#ffffff" : pick(this.cfg.colors), shape:"drop", rot:0, vr:0, ambient:true });
+  }
+};
+
+/* ---------------- drawing ---------------- */
+Stage.prototype.drawMini = function(shape, x, y, size, color, rot){
+  var ctx = this.ctx;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0);
+  ctx.fillStyle = color; ctx.strokeStyle = color;
+  if (shape === "star"){
+    ctx.beginPath();
+    for (var i = 0; i < 8; i++){
+      var a = i*Math.PI/4, r = i % 2 ? size*.42 : size*1.5;
+      var px = Math.cos(a)*r, py = Math.sin(a)*r;
+      if (i === 0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+    }
+    ctx.closePath(); ctx.fill();
+  } else if (shape === "spark"){
+    ctx.lineWidth = 2; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-size*1.7, 0); ctx.lineTo(size*1.7, 0);
+    ctx.moveTo(0, -size*1.1); ctx.lineTo(0, size*1.1); ctx.stroke();
+  } else if (shape === "shard"){
+    ctx.beginPath();
+    ctx.moveTo(size*1.6, 0); ctx.lineTo(-size, -size*.7); ctx.lineTo(-size*.4, size*.8);
+    ctx.closePath(); ctx.fill();
+  } else if (shape === "bubble"){
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(0, 0, size, 0, 6.29); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.9)";
+    ctx.beginPath(); ctx.arc(-size*.35, -size*.35, size*.26, 0, 6.29); ctx.fill();
+  } else if (shape === "flame"){
+    ctx.beginPath();
+    ctx.moveTo(0, -size*1.9);
+    ctx.quadraticCurveTo(size*1.05, -size*0.2, size*0.72, size*0.75);
+    ctx.quadraticCurveTo(size*0.35, size*1.25, 0, size*1.25);
+    ctx.quadraticCurveTo(-size*0.35, size*1.25, -size*0.72, size*0.75);
+    ctx.quadraticCurveTo(-size*1.05, -size*0.2, 0, -size*1.9);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(254,240,138,.9)";
+    ctx.beginPath(); ctx.ellipse(0, size*0.45, size*0.36, size*0.55, 0, 0, 6.29); ctx.fill();
+  } else if (shape === "hex"){
+    /* a little honeycomb cell */
+    ctx.beginPath();
+    for (var hi = 0; hi < 6; hi++){
+      var ha = Math.PI/6 + hi * Math.PI/3;
+      var hx = Math.cos(ha) * size * 1.25, hy = Math.sin(ha) * size * 1.25;
+      if (hi === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(120,53,4,.65)"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.75)";
+    ctx.beginPath(); ctx.arc(-size*.35, -size*.4, size*.26, 0, 6.29); ctx.fill();
+  } else {
+    ctx.beginPath(); ctx.arc(0, 0, size, 0, 6.29); ctx.fill();
+  }
+  ctx.restore();
+};
+
+/* the cursor animation: exact dot, lagging dashed ring, orbiting themed bits */
+Stage.prototype.drawCursor = function(p, t){
+  var ctx = this.ctx, cfg = this.cfg;
+  var s = this.strength(p);
+  ctx.save();
+  /* soft glow following the ring */
+  ctx.globalAlpha = 0.13 + 0.1 * s;
+  ctx.fillStyle = cfg.cursor;
+  ctx.beginPath(); ctx.arc(p.rx, p.ry, p.ringR + 12, 0, 6.29); ctx.fill();
+  ctx.globalAlpha = 1;
+  /* rotating dashed ring, with a pale under-stroke so it reads on any button */
+  ctx.strokeStyle = "rgba(255,255,255,.85)";
+  ctx.lineWidth = (p.down ? 3 : 2.4) + 2.6;
+  ctx.lineCap = "round";
+  ctx.setLineDash([10, 7]);
+  ctx.lineDashOffset = REDUCED ? 0 : -t * 46;
+  ctx.beginPath(); ctx.arc(p.rx, p.ry, p.ringR, 0, 6.29); ctx.stroke();
+  ctx.strokeStyle = cfg.cursor;
+  ctx.lineWidth = p.down ? 3 : 2.4;
+  ctx.lineCap = "round";
+  ctx.setLineDash([10, 7]);
+  ctx.lineDashOffset = REDUCED ? 0 : -t * 46;
+  ctx.shadowColor = cfg.cursor; ctx.shadowBlur = 8;
+  ctx.beginPath(); ctx.arc(p.rx, p.ry, p.ringR, 0, 6.29); ctx.stroke();
+  ctx.setLineDash([]); ctx.shadowBlur = 0;
+  /* three themed bits orbiting the ring — dots only, nothing connects them */
+  if (!REDUCED){
+    for (var i = 0; i < 3; i++){
+      /* orbiting in a tilted 3D ring: flatter ellipse, and each bit
+         grows as it swings to the front, shrinks behind */
+      var a = t * 2.6 + i * (Math.PI * 2 / 3) + this.phase;
+      var ox = p.rx + Math.cos(a) * (p.ringR + 8);
+      var oy = p.ry + Math.sin(a) * (p.ringR + 8) * 0.72;
+      var oScale = 0.65 + 0.55 * (Math.sin(a) * 0.5 + 0.5);
+      this.drawMini(cfg.shape, ox, oy, 2.6 * oScale, cfg.colors[i % cfg.colors.length], a);
+    }
+  }
+  /* exact pointer dot, so the real position is never lost */
+  ctx.fillStyle = "#ffffff";
+  ctx.strokeStyle = cfg.cursor; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(p.x, p.y, p.down ? 4.5 : 3.4, 0, 6.29); ctx.fill(); ctx.stroke();
+  ctx.restore();
+};
+
+/* idle dressing inside the button face */
+Stage.prototype.drawIdle = function(t){
+  var ctx = this.ctx, c = this.center();
+  if (this.type === "galaxy"){
+    ctx.save();
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(c.x-this.bw/2, c.y-this.bh/2, this.bw, this.bh, this.bh/2);
+    else ctx.rect(c.x-this.bw/2, c.y-this.bh/2, this.bw, this.bh);
+    ctx.clip();
+    var self = this;
+    var gDown = this.tentDown.length > 0;
+    var gStrength = gDown ? 1 : this.tentHoverS;
+    var gTarget = gDown ? this.tentDown[0] : this.tentHover;
+    this.stars.forEach(function(st){
+      var tw = .45 + .55*Math.abs(Math.sin(t*1.8 + st.p));
+      var sx2 = c.x - self.bw/2 + st.x*self.bw;
+      var sy2 = c.y - self.bh/2 + st.y*self.bh;
+      if (gTarget && gStrength > 0.05){
+        /* pulled toward the cursor, with a tangential swirl */
+        var dx = gTarget.x - sx2, dy = gTarget.y - sy2;
+        var d = Math.max(20, Math.hypot(dx, dy));
+        var pull = gStrength * 26 * (120 / (120 + d));
+        var swirl = gStrength * 14 * (REDUCED ? 0.4 : Math.sin(t * 1.6 + st.p));
+        sx2 += dx / d * pull - dy / d * swirl;
+        sy2 += dy / d * pull + dx / d * swirl;
+      }
+      ctx.fillStyle = "rgba(255,255,255," + tw.toFixed(2) + ")";
+      ctx.beginPath();
+      ctx.arc(sx2, sy2, st.r * (1 + 0.5 * gStrength), 0, 6.29);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+  if (this.type === "slime"){
+    /* bubbles rising inside the translucent jelly */
+    var tt2 = REDUCED ? 2.2 : t;
+    ctx.save();
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(c.x-this.bw/2, c.y-this.bh/2, this.bw, this.bh, this.bh/2);
+    else ctx.rect(c.x-this.bw/2, c.y-this.bh/2, this.bw, this.bh);
+    ctx.clip();
+    for (var bi = 0; bi < 14; bi++){
+      var cyc = (tt2 * (0.13 + (bi % 5) * 0.03) + bi * 0.37) % 1;
+      var bx2 = c.x - this.bw/2 + 26 + ((bi * 61) % Math.max(40, this.bw - 52))
+              + (REDUCED ? 0 : Math.sin(t * 1.8 + bi * 2.1) * 4);
+      var by2 = c.y + this.bh/2 - cyc * this.bh;
+      var br = 2.5 + (bi % 4) * 1.4;
+      ctx.save();
+      ctx.globalAlpha = Math.sin(Math.PI * cyc) * 0.8;
+      ctx.strokeStyle = "rgba(220,252,231,.9)"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(bx2, by2, br, 0, 6.29); ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.9)";
+      ctx.beginPath(); ctx.arc(bx2 - br * .35, by2 - br * .35, Math.max(.8, br * .26), 0, 6.29); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  if (this.type === "honey"){
+    /* the honeycomb face: wax-walled hexagonal cells across the whole
+       pill, each filled with a different depth of honey. Cells near
+       your cursor glow brighter, and the whole comb moves, tilts and
+       squashes with the button. */
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.rotate(this.rot * Math.PI / 180);
+    ctx.scale(this.scaleX, this.scaleY);
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(-this.bw/2, -this.bh/2, this.bw, this.bh, this.bh/2);
+    else ctx.rect(-this.bw/2, -this.bh/2, this.bw, this.bh);
+    ctx.clip();
+    /* wax walls showing between the cells */
+    ctx.fillStyle = "rgba(146,64,14,.30)";
+    ctx.fillRect(-this.bw/2, -this.bh/2, this.bw, this.bh);
+    var hTarget = this.tentDown.length ? this.tentDown[0] : this.tentHover;
+    var hStrength = this.tentDown.length ? 1 : this.tentHoverS;
+    var hLocalX = hTarget ? hTarget.x - c.x : 9999;
+    var hLocalY = hTarget ? hTarget.y - c.y : 9999;
+    var hexR = 17, hexW = Math.sqrt(3) * hexR, hexV = 1.5 * hexR;
+    var row = 0;
+    for (var hy3 = -this.bh/2 - hexR; hy3 < this.bh/2 + hexR; hy3 += hexV, row++){
+      var xOff = (row % 2) ? hexW/2 : 0;
+      var col = 0;
+      for (var hx3 = -this.bw/2 - hexW + xOff; hx3 < this.bw/2 + hexW; hx3 += hexW, col++){
+        /* stable per-cell variation, so no two cells fill alike */
+        var hash = Math.abs(Math.sin(col * 12.9898 + row * 78.233) * 43758.5453) % 1;
+        var hash2 = Math.abs(Math.sin(col * 26.651 + row * 11.135) * 28001.8384) % 1;
+        var dCursor = Math.hypot(hx3 - hLocalX, hy3 - hLocalY);
+        var glow = hStrength * clamp(1 - dCursor / 115, 0, 1);
+        var shimmer = REDUCED ? 0 : Math.sin(t * 1.15 + hash * 6.28) * 0.045;
+        var cellR = hexR - 1.6; /* the gap left behind is the wax wall */
+        /* extruded cell wall: a dark copy dropped down-right, so
+           each cell stands proud of the comb in 3D */
+        ctx.save(); ctx.translate(2.6, 3.2);
+        ctx.beginPath();
+        for (var vi0 = 0; vi0 < 6; vi0++){
+          var va0 = Math.PI/2 + vi0 * Math.PI/3;
+          var vx0 = hx3 + Math.cos(va0) * cellR, vy0 = hy3 + Math.sin(va0) * cellR;
+          if (vi0 === 0) ctx.moveTo(vx0, vy0); else ctx.lineTo(vx0, vy0);
+        }
+        ctx.closePath();
+        ctx.fillStyle = "rgba(110,48,3,.38)";
+        ctx.fill();
+        ctx.restore();
+        ctx.beginPath();
+        for (var vi = 0; vi < 6; vi++){
+          var va = Math.PI/2 + vi * Math.PI/3; /* pointy-top cell */
+          var vx = hx3 + Math.cos(va) * cellR, vy = hy3 + Math.sin(va) * cellR;
+          if (vi === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+        }
+        ctx.closePath();
+        if (hash < 0.22)
+          ctx.fillStyle = "rgba(180,83,9," + (0.34 + shimmer + glow * 0.22).toFixed(3) + ")";       /* deep honey */
+        else if (hash < 0.45)
+          ctx.fillStyle = "rgba(254,243,199," + (0.30 + shimmer + glow * 0.34).toFixed(3) + ")";    /* pale, capped wax */
+        else
+          ctx.fillStyle = "rgba(245,158,11," + (0.24 + hash2 * 0.16 + shimmer + glow * 0.30).toFixed(3) + ")";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(120,53,4," + (0.42 + glow * 0.3).toFixed(3) + ")";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        /* inner rim light, so each cell looks sunken into the wax */
+        ctx.beginPath();
+        for (var wi = 0; wi < 6; wi++){
+          var wa = Math.PI/2 + wi * Math.PI/3;
+          var wx = hx3 + Math.cos(wa) * (cellR - 2.6), wy = hy3 + Math.sin(wa) * (cellR - 2.6);
+          if (wi === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = "rgba(255,255,255," + (0.16 + glow * 0.30).toFixed(3) + ")";
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+        /* glossy honey surface on the fuller cells */
+        if (hash2 > 0.42){
+          ctx.fillStyle = "rgba(255,255,255," + (0.20 + glow * 0.35).toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.ellipse(hx3 - cellR * .34, hy3 - cellR * .42, cellR * .34, cellR * .15, -0.55, 0, 6.29);
+          ctx.fill();
+        }
+      }
+    }
+    /* soften the comb over the HONEY label so the word stays readable */
+    ctx.save();
+    ctx.translate(0, this.bh/2 - 21);
+    ctx.scale(1, 0.34);
+    var labelFade = ctx.createRadialGradient(0, 0, 8, 0, 0, 94);
+    labelFade.addColorStop(0, "rgba(0,0,0,.66)");
+    labelFade.addColorStop(0.62, "rgba(0,0,0,.4)");
+    labelFade.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = labelFade;
+    ctx.beginPath(); ctx.arc(0, 0, 94, 0, 6.29); ctx.fill();
+    ctx.restore();
+    ctx.restore();
+    /* thick glossy drips forming under the bottom edge, growing
+       and easing back slowly — rounded blobs, never strands */
+    var fracs = [-0.32, -0.11, 0.13, 0.33];
+    for (var di2 = 0; di2 < fracs.length; di2++){
+      var grow = REDUCED ? 0.55 : Math.sin(t * 0.55 + di2 * 1.9 + this.phase) * 0.5 + 0.5;
+      var dLen = 9 + grow * 17, dW = 7 + grow * 3.5;
+      var dx2 = c.x + fracs[di2] * this.bw;
+      var dy2 = c.y + this.bh/2 * this.scaleY - 7;
+      var dGrad = ctx.createLinearGradient(dx2, dy2, dx2, dy2 + dLen + 8);
+      dGrad.addColorStop(0, "#fbbf24"); dGrad.addColorStop(1, "#b45309");
+      ctx.save();
+      ctx.fillStyle = dGrad;
+      ctx.shadowColor = "rgba(217,119,6,.45)"; ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.ellipse(dx2, dy2 + dLen/2, dW, dLen/2 + 4, 0, 0, 6.29);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "rgba(255,255,255,.65)";
+      ctx.beginPath();
+      ctx.ellipse(dx2 - dW * .35, dy2 + dLen * .3, dW * .3, dLen * .2, 0.2, 0, 6.29);
+      ctx.fill();
+      ctx.restore();
+    }
+    /* slow golden gloss sparkles on the face */
+    for (var gi = 0; gi < 6; gi++){
+      var gTw = REDUCED ? 0.7 : 0.3 + 0.7 * Math.abs(Math.sin(t * 1.3 + gi * 2.2));
+      ctx.save(); ctx.globalAlpha = gTw * 0.8;
+      this.drawMini("star", c.x - this.bw/2 + 34 + gi * (this.bw - 68) / 5,
+                    c.y - this.bh/2 + 13 + (gi % 2) * 7, 2.2, "#fef3c7",
+                    REDUCED ? 0 : t * 0.5 + gi);
+      ctx.restore();
+    }
+  }
+  if (this.type === "water"){
+    /* an aquarium inside the button: fish swimming at different
+       depths among waves that roll and rise as your cursor nears.
+       Drawn in button-local coordinates so it all moves, tilts and
+       squashes with the button. Far fish sit behind the waves, near
+       fish in front of them. */
+    var wStrength = this.tentDown.length ? 1 : this.tentHoverS;
+    var wtt = REDUCED ? 1.4 : t;
+    var selfW = this;
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.rotate(this.rot * Math.PI / 180);
+    ctx.scale(this.scaleX, this.scaleY);
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(-this.bw/2, -this.bh/2, this.bw, this.bh, this.bh/2);
+    else ctx.rect(-this.bw/2, -this.bh/2, this.bw, this.bh);
+    ctx.clip();
+    /* caustic light dancing on the tank floor */
+    for (var ci = 0; ci < 6; ci++){
+      var cx2 = -this.bw/2 + 30 + ci * (this.bw - 60) / 5
+              + (REDUCED ? 0 : Math.sin(wtt * 1.4 + ci * 2.3) * 9);
+      ctx.fillStyle = "rgba(207,250,254,.13)";
+      ctx.beginPath();
+      ctx.ellipse(cx2, this.bh/2 - 7 - (ci % 2) * 5, 24, 5.5, 0, 0, 6.29);
+      ctx.fill();
+    }
+    /* far fish, behind the waves */
+    this.fish.forEach(function(f){ if (f.depth < 0.75) selfW.drawFish(f, t); });
+    var layers = [
+      { base: 0.16, amp: 5, speed: 1.7, alpha: 0.20, col: "207,250,254" },
+      { base: 0.30, amp: 6, speed: -2.3, alpha: 0.22, col: "103,232,249" },
+      { base: 0.46, amp: 5, speed: 2.9, alpha: 0.26, col: "236,254,255" }
+    ];
+    for (var li = 0; li < layers.length; li++){
+      var L = layers[li];
+      var baseY = -this.bh/2 + this.bh * (L.base + 0.34) - wStrength * 7;
+      ctx.fillStyle = "rgba(" + L.col + "," + L.alpha + ")";
+      ctx.beginPath();
+      ctx.moveTo(-this.bw/2, this.bh/2);
+      for (var wx = -this.bw/2; wx <= this.bw/2; wx += 8){
+        var wy = baseY + Math.sin(wx * 0.045 + wtt * L.speed + li * 2.1) * L.amp * (1 + wStrength * 0.7);
+        ctx.lineTo(wx, wy);
+      }
+      ctx.lineTo(this.bw/2, this.bh/2);
+      ctx.closePath(); ctx.fill();
+      /* bright crest line on the front wave */
+      if (li === layers.length - 1){
+        ctx.strokeStyle = "rgba(236,254,255,.55)"; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (var wx2 = -this.bw/2; wx2 <= this.bw/2; wx2 += 8){
+          var wy2 = baseY + Math.sin(wx2 * 0.045 + wtt * L.speed + li * 2.1) * L.amp * (1 + wStrength * 0.7);
+          if (wx2 === -this.bw/2) ctx.moveTo(wx2, wy2); else ctx.lineTo(wx2, wy2);
+        }
+        ctx.stroke();
+      }
+    }
+    /* near fish, in front of the waves */
+    this.fish.forEach(function(f){ if (f.depth >= 0.75) selfW.drawFish(f, t); });
+    /* soften everything over the WATER label so the word stays readable,
+       as if the fish swim behind the lettering */
+    ctx.save();
+    ctx.translate(0, this.bh/2 - 21);
+    ctx.scale(1, 0.34);
+    var wLabelFade = ctx.createRadialGradient(0, 0, 8, 0, 0, 92);
+    wLabelFade.addColorStop(0, "rgba(0,0,0,.62)");
+    wLabelFade.addColorStop(0.62, "rgba(0,0,0,.36)");
+    wLabelFade.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = wLabelFade;
+    ctx.beginPath(); ctx.arc(0, 0, 92, 0, 6.29); ctx.fill();
+    ctx.restore();
+    ctx.restore();
+  }
+  if (this.type === "ice"){
+    for (var i = 0; i < 5; i++){
+      var fx = c.x - this.bw/2 + 34 + i * (this.bw - 68) / 4;
+      var tw2 = .35 + .65 * Math.abs(Math.sin(t * 1.6 + i * 1.9 + this.phase));
+      ctx.save(); ctx.globalAlpha = tw2;
+      this.drawMini("star", fx, c.y + this.bh/2 - 12, 3, "#ffffff", t * .6 + i);
+      ctx.restore();
+    }
+  }
+};
+
+
+/* soft shadow on the stage floor under the button, tightening and
+   darkening as it presses down, loosening as it lifts toward you */
+Stage.prototype.drawGroundShadow = function(){
+  if (!this.visible) return;
+  var ctx = this.ctx, c = this.center();
+  var down = this.tentDown.length > 0;
+  var alpha = down ? 0.42 : 0.30 - 0.07 * this.tentHoverS;
+  var rx = this.bw * 0.47 * this.scaleX * (1 + 0.04 * this.tentHoverS - (down ? 0.03 : 0));
+  var y = c.y + this.bh / 2 * this.scaleY + 21;
+  ctx.save(); ctx.translate(c.x, y); ctx.scale(1, 0.20);
+  var g = ctx.createRadialGradient(0, 0, 4, 0, 0, rx);
+  g.addColorStop(0, "rgba(0,0,0," + alpha.toFixed(3) + ")");
+  g.addColorStop(0.65, "rgba(0,0,0," + (alpha * 0.55).toFixed(3) + ")");
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(0, 0, rx, 0, 6.29); ctx.fill();
+  ctx.restore();
+};
+
+/* the 3D elements orbiting the button, in two passes: the back half
+   of the orbit (drawn first, then masked out where the pill sits,
+   so they truly pass behind it) and the front half (drawn over
+   everything but the eyes and cursor). Depth z shrinks, fades and
+   slows the far ones through a simple perspective projection. */
+Stage.prototype.drawOrbiters = function(t, front){
+  if (!this.visible || !this.orbiters.length) return;
+  var c = this.center(), self = this;
+  var strength = this.tentDown.length ? 1 : this.tentHoverS;
+  /* Galaxy's ringed planet needs extra room so its ring never clips */
+  var rx = Math.min(this.bw * 0.60, this.w / 2 - (this.type === "galaxy" ? 40 : 22)) * (1 + 0.05 * strength);
+  var ry = this.bh * 0.94 * (1 + 0.05 * strength);
+  var dir = (this.cfg.orbSpeed || 0.55) < 0 ? -1 : 1;
+  var items = [];
+  this.orbiters.forEach(function(o){
+    var ang = o.a + self.orbitT * o.speed;
+    var z = Math.sin(ang);
+    if (front ? z <= 0.06 : z > 0.06) return;
+    var persp = 300 / (300 - z * 82);
+    items.push({
+      o: o, z: z,
+      x: c.x + Math.cos(ang) * rx * o.lane,
+      y: c.y + Math.sin(ang) * ry * o.lane + (REDUCED ? 0 : Math.sin(t * 1.7 + o.phase) * 3),
+      r: o.r * persp * (self.bh / 88),
+      alpha: 0.42 + 0.58 * (z * 0.5 + 0.5),
+      vel: Math.atan2(Math.cos(ang) * 0.5 * dir, -Math.sin(ang) * dir)
+    });
+  });
+  items.sort(function(a, b){ return a.z - b.z; }); /* far to near */
+  items.forEach(function(it){ self.drawOrbiter(it.o, it.x, it.y, it.r, it.alpha, it.vel, t); });
+};
+
+/* one orbiting 3D element, in its button's own material */
+Stage.prototype.drawOrbiter = function(o, x, y, r, alpha, vel, t){
+  var ctx = this.ctx, kind = this.cfg.orb || "goo", self = this;
+  var tt = REDUCED ? 1.4 : t;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y);
+  function sphere(dark, mid, light){
+    var g = ctx.createRadialGradient(-r * 0.38, -r * 0.42, r * 0.12, 0, 0, r * 1.25);
+    g.addColorStop(0, light); g.addColorStop(0.45, mid); g.addColorStop(1, dark);
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.9)";
+    ctx.beginPath(); ctx.ellipse(-r * 0.38, -r * 0.45, r * 0.28, r * 0.16, -0.6, 0, 6.29); ctx.fill();
+  }
+  function hexPts(cx, cy, rr){
+    var pts = [];
+    for (var i = 0; i < 6; i++){
+      var a = Math.PI / 2 + i * Math.PI / 3;
+      pts.push({ x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr });
+    }
+    return pts;
+  }
+  if (kind === "spikegoo" || kind === "goo"){
+    if (kind === "spikegoo"){
+      ctx.save(); ctx.rotate(o.phase + (REDUCED ? 0 : tt * 0.35 * o.spin));
+      ctx.fillStyle = "#4d0509";
+      for (var si = 0; si < 9; si++){
+        var sa = si / 9 * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(sa - 0.16) * r * 0.82, Math.sin(sa - 0.16) * r * 0.82);
+        ctx.lineTo(Math.cos(sa) * r * 1.42, Math.sin(sa) * r * 1.42);
+        ctx.lineTo(Math.cos(sa + 0.16) * r * 0.82, Math.sin(sa + 0.16) * r * 0.82);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+    if (this.type === "carnage") sphere("#4d0509", "#b30f1a", "#ff6b6b");
+    else sphere("#a8a28e", "#efeadd", "#ffffff");
+    /* a drip of goo swelling off the bottom */
+    ctx.fillStyle = this.type === "carnage" ? "#a4131c" : "#e7e1cf";
+    ctx.beginPath(); ctx.arc(r * 0.3, r * 0.84, r * 0.34, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.75)";
+    ctx.beginPath(); ctx.arc(r * 0.18, r * 0.72, r * 0.11, 0, 6.29); ctx.fill();
+  } else if (kind === "inkorb"){
+    sphere("#05070f", "#1b2350", "#5b6ee1");
+    ctx.strokeStyle = "rgba(147,168,255,.85)"; ctx.lineWidth = Math.max(1.2, r * 0.16); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.86, -0.95, 0.95); ctx.stroke(); /* blue rim light */
+  } else if (kind === "webball"){
+    sphere("#94a3b8", "#e8eef7", "#ffffff");
+    ctx.save();
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.clip();
+    ctx.fillStyle = "rgba(200,30,43,.85)";
+    ctx.beginPath(); ctx.ellipse(-r * 0.58, -r * 0.68, r * 0.62, r * 0.42, -0.6, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "rgba(37,99,235,.55)";
+    ctx.beginPath(); ctx.ellipse(r * 0.62, r * 0.72, r * 0.58, r * 0.4, -0.6, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = "rgba(71,85,105,.75)"; ctx.lineWidth = Math.max(1, r * 0.09);
+    [0.42, 0.8].forEach(function(f){
+      ctx.beginPath(); ctx.ellipse(0, 0, r * f, r, 0, 0, 6.29); ctx.stroke();
+    });
+    [-0.45, 0, 0.45].forEach(function(f){
+      ctx.beginPath(); ctx.ellipse(0, r * f, r * 0.96, r * 0.34, 0, 0, 6.29); ctx.stroke();
+    });
+    ctx.restore();
+    ctx.fillStyle = "rgba(255,255,255,.95)";
+    ctx.beginPath(); ctx.ellipse(-r * 0.38, -r * 0.45, r * 0.26, r * 0.15, -0.6, 0, 6.29); ctx.fill();
+  } else if (kind === "plasma"){
+    var glow = ctx.createRadialGradient(0, 0, r * 0.4, 0, 0, r * 1.75);
+    glow.addColorStop(0, "rgba(56,189,248,.5)"); glow.addColorStop(1, "rgba(56,189,248,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(0, 0, r * 1.75, 0, 6.29); ctx.fill();
+    sphere("#0369a1", "#38bdf8", "#f0f9ff");
+    ctx.save();
+    ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 1.6; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 8;
+    for (var pk = 0; pk < 3; pk++){
+      var baseA = (REDUCED ? 0 : tt * 3.2) + pk * 2.1 + o.phase;
+      ctx.beginPath();
+      for (var pj = 0; pj <= 4; pj++){
+        var pa = baseA + pj * 0.34;
+        var pr = r * (1.08 + 0.34 * Math.abs(Math.sin(pj * 2.4 + pk * 1.7 + o.phase)));
+        var px = Math.cos(pa) * pr, py = Math.sin(pa) * pr;
+        if (pj === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  } else if (kind === "rock"){
+    ctx.save(); ctx.rotate(o.phase + (REDUCED ? 0 : tt * 0.4 * o.spin));
+    var pts = [];
+    for (var ri = 0; ri < 7; ri++){
+      var ra = ri / 7 * Math.PI * 2;
+      var rr = r * (0.78 + 0.3 * Math.abs(Math.sin(ri * 2.7 + o.phase)));
+      pts.push({ x: Math.cos(ra) * rr, y: Math.sin(ra) * rr });
+    }
+    for (var rf = 0; rf < 7; rf++){
+      var p1 = pts[rf], p2 = pts[(rf + 1) % 7];
+      ctx.fillStyle = rf % 2 ? "#3a2c26" : "#17100d";
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 1.2; ctx.lineJoin = "round";
+    ctx.beginPath();
+    pts.forEach(function(pt, j){ if (j === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+    ctx.closePath(); ctx.stroke();
+    /* molten cracks glowing through the facets */
+    ctx.save();
+    ctx.strokeStyle = "#fb923c"; ctx.lineWidth = Math.max(1.2, r * 0.13); ctx.lineCap = "round";
+    ctx.shadowColor = "#f97316"; ctx.shadowBlur = 9;
+    [0, 2, 4].forEach(function(idx){
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.lineTo(pts[idx].x * 0.55, pts[idx].y * 0.55);
+      ctx.lineTo(pts[idx].x * 0.92, pts[idx].y * 0.92);
+      ctx.stroke();
+    });
+    ctx.restore();
+    ctx.fillStyle = "#fbbf24";
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.2, 0, 6.29); ctx.fill();
+    ctx.restore();
+  } else if (kind === "fireball"){
+    ctx.save(); ctx.rotate(vel);
+    ctx.fillStyle = "rgba(220,38,38,.9)";
+    ctx.shadowColor = "rgba(249,115,22,.85)"; ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.moveTo(-r * 2.15, 0);
+    ctx.quadraticCurveTo(-r * 0.7, -r * 0.88, r * 0.35, -r * 0.4);
+    ctx.quadraticCurveTo(r * 0.7, 0, r * 0.35, r * 0.4);
+    ctx.quadraticCurveTo(-r * 0.7, r * 0.88, -r * 2.15, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(249,115,22,.95)";
+    ctx.beginPath();
+    ctx.moveTo(-r * 1.45, 0);
+    ctx.quadraticCurveTo(-r * 0.4, -r * 0.55, r * 0.3, 0);
+    ctx.quadraticCurveTo(-r * 0.4, r * 0.55, -r * 1.45, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0;
+    var fg = ctx.createRadialGradient(r * 0.1, -r * 0.25, r * 0.1, r * 0.15, 0, r * 1.05);
+    fg.addColorStop(0, "#fef9c3"); fg.addColorStop(0.45, "#fbbf24");
+    fg.addColorStop(0.8, "#f97316"); fg.addColorStop(1, "#dc2626");
+    ctx.fillStyle = fg;
+    ctx.beginPath(); ctx.arc(r * 0.15, 0, r * 0.92, 0, 6.29); ctx.fill();
+    ctx.restore();
+  } else if (kind === "crystal"){
+    ctx.save(); ctx.rotate(REDUCED ? 0.15 : Math.sin(tt * 1.3 + o.phase) * 0.22);
+    ctx.shadowColor = "rgba(125,211,252,.8)"; ctx.shadowBlur = 10;
+    ctx.fillStyle = "rgba(224,242,254,.96)";
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.5); ctx.lineTo(0, r * 1.5); ctx.lineTo(-r * 0.62, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(56,189,248,.92)";
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.5); ctx.lineTo(r * 0.62, 0); ctx.lineTo(0, r * 1.5);
+    ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "rgba(186,230,253,.85)";
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.5); ctx.lineTo(r * 0.3, -r * 0.2); ctx.lineTo(0, r * 0.55); ctx.lineTo(-r * 0.3, -r * 0.2);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = 1.4; ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.5); ctx.lineTo(r * 0.62, 0); ctx.lineTo(0, r * 1.5); ctx.lineTo(-r * 0.62, 0);
+    ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -r * 1.5); ctx.lineTo(0, r * 1.5); ctx.stroke();
+    ctx.restore();
+    var tw = REDUCED ? 0.8 : 0.3 + 0.7 * Math.abs(Math.sin(tt * 2.4 + o.phase * 3));
+    ctx.save(); ctx.globalAlpha *= tw;
+    this.drawMini("star", r * 0.55, -r * 1.3, r * 0.3, "#ffffff", tt + o.phase);
+    ctx.restore();
+  } else if (kind === "bubbleorb"){
+    var bg = ctx.createRadialGradient(-r * 0.38, -r * 0.42, r * 0.1, 0, 0, r * 1.2);
+    bg.addColorStop(0, "rgba(255,255,255,.9)");
+    bg.addColorStop(0.45, "rgba(103,232,249,.38)");
+    bg.addColorStop(1, "rgba(3,105,161,.6)");
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = "rgba(236,254,255,.95)"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.97, 0, 6.29); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(r * 0.32, r * 0.3, r * 0.3, 0, 6.29); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.95)";
+    ctx.beginPath(); ctx.ellipse(-r * 0.38, -r * 0.45, r * 0.3, r * 0.17, -0.6, 0, 6.29); ctx.fill();
+  } else if (kind === "planet"){
+    if (o.big){
+      /* ringed planet: back of the ring, banded sphere, front of the ring */
+      ctx.save(); ctx.rotate(-0.32);
+      ctx.strokeStyle = "rgba(216,180,254,.8)"; ctx.lineWidth = r * 0.34; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.ellipse(0, 0, r * 1.78, r * 0.52, 0, Math.PI, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      sphere("#2e1065", "#7c3aed", "#f0abfc");
+      ctx.save();
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.clip();
+      ctx.fillStyle = "rgba(236,72,153,.4)";
+      ctx.beginPath(); ctx.ellipse(0, r * 0.34, r * 1.05, r * 0.2, -0.08, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "rgba(56,189,248,.38)";
+      ctx.beginPath(); ctx.ellipse(0, -r * 0.3, r * 1.05, r * 0.17, -0.08, 0, 6.29); ctx.fill();
+      ctx.restore();
+      ctx.save(); ctx.rotate(-0.32);
+      ctx.strokeStyle = "rgba(233,213,255,.95)"; ctx.lineWidth = r * 0.34; ctx.lineCap = "round";
+      ctx.shadowColor = "rgba(168,85,247,.7)"; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.ellipse(0, 0, r * 1.78, r * 0.52, 0, 0, Math.PI); ctx.stroke();
+      ctx.restore();
+    } else {
+      sphere("#6d6390", "#b8aede", "#f5f0ff"); /* a little moon */
+      ctx.fillStyle = "rgba(80,70,110,.4)";
+      ctx.beginPath(); ctx.arc(r * 0.3, r * 0.22, r * 0.2, 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(-r * 0.18, r * 0.48, r * 0.13, 0, 6.29); ctx.fill();
+    }
+  } else if (kind === "jelly"){
+    var wob = REDUCED ? 0 : Math.sin(tt * 4 + o.phase) * 0.09;
+    ctx.save(); ctx.scale(1 + wob, 1 - wob);
+    var jg = ctx.createRadialGradient(-r * 0.38, -r * 0.42, r * 0.12, 0, 0, r * 1.25);
+    jg.addColorStop(0, "rgba(220,252,231,.96)");
+    jg.addColorStop(0.5, "rgba(74,222,128,.78)");
+    jg.addColorStop(1, "rgba(21,128,61,.92)");
+    ctx.fillStyle = jg;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.arc(r * 0.3, r * 0.28, r * 0.3, 0, 6.29); ctx.stroke();
+    ctx.beginPath(); ctx.arc(-r * 0.42, r * 0.42, r * 0.18, 0, 6.29); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.95)";
+    ctx.beginPath(); ctx.ellipse(-r * 0.38, -r * 0.45, r * 0.3, r * 0.17, -0.6, 0, 6.29); ctx.fill();
+    ctx.restore();
+  } else if (kind === "hexprism"){
+    /* an extruded honeycomb cell: back face, side walls, front face */
+    var d = r * 0.46;
+    var back = hexPts(d * 0.75, d * 0.75, r);
+    var frontPts = hexPts(0, 0, r);
+    ctx.fillStyle = "#92400e";
+    ctx.beginPath();
+    back.forEach(function(pt, j){ if (j === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+    ctx.closePath(); ctx.fill();
+    for (var hi = 0; hi < 6; hi++){
+      var f1 = frontPts[hi], f2 = frontPts[(hi + 1) % 6];
+      var b1 = back[hi], b2 = back[(hi + 1) % 6];
+      ctx.fillStyle = hi % 2 ? "#b45309" : "#d97706";
+      ctx.beginPath();
+      ctx.moveTo(f1.x, f1.y); ctx.lineTo(f2.x, f2.y); ctx.lineTo(b2.x, b2.y); ctx.lineTo(b1.x, b1.y);
+      ctx.closePath(); ctx.fill();
+    }
+    var hg = ctx.createRadialGradient(-r * 0.38, -r * 0.42, r * 0.12, 0, 0, r * 1.3);
+    hg.addColorStop(0, "#fef3c7"); hg.addColorStop(0.5, "#f59e0b"); hg.addColorStop(1, "#b45309");
+    ctx.fillStyle = hg;
+    ctx.beginPath();
+    frontPts.forEach(function(pt, j){ if (j === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(120,53,4,.75)"; ctx.lineWidth = 1.6; ctx.lineJoin = "round"; ctx.stroke();
+    var inner = hexPts(0, 0, r * 0.62);
+    ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    inner.forEach(function(pt, j){ if (j === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+    ctx.closePath(); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.8)";
+    ctx.beginPath(); ctx.ellipse(-r * 0.36, -r * 0.44, r * 0.3, r * 0.16, -0.55, 0, 6.29); ctx.fill();
+  } else {
+    sphere("#333", "#888", "#fff");
+  }
+  ctx.restore();
+};
+
+/* proper character eyes: big, symmetrical, always visible.
+   Carnage gets jagged white symbiote eyes, Anti-Venom black symbiote
+   eyes, Spider-Man white mask lenses, Electric glowing eyes; the
+   rest get larger almond / round eyes. */
+Stage.prototype.eyePath = function(w, h){
+  var ctx = this.ctx;
+  ctx.beginPath();
+  if (this.cfg.eye === "carnage"){
+    /* designed for the right eye; the caller mirrors it for the left.
+       Sharp inner point low by the nose, top ridge sweeping up to a
+       pointed outer spike, and a torn, dripping bottom edge — the
+       chaotic symbiote eye, not a smooth almond. */
+    ctx.moveTo(-w/2, h*0.30);
+    ctx.quadraticCurveTo(-w*0.34, -h*0.10, -w*0.12, -h*0.36);
+    ctx.quadraticCurveTo(w*0.10, -h*0.52, w*0.34, -h*0.48);
+    ctx.lineTo(w/2, -h*0.40);                       /* outer spike */
+    ctx.quadraticCurveTo(w*0.40, -h*0.10, w*0.34, h*0.10);
+    ctx.lineTo(w*0.44, h*0.30);                     /* side barb */
+    ctx.lineTo(w*0.24, h*0.24);
+    ctx.quadraticCurveTo(w*0.12, h*0.46, -w*0.02, h*0.50);
+    ctx.lineTo(-w*0.10, h*0.28);                    /* torn notch */
+    ctx.lineTo(-w*0.20, h*0.52);                    /* drip point */
+    ctx.quadraticCurveTo(-w*0.38, h*0.46, -w/2, h*0.30);
+    ctx.closePath();
+  } else if (this.cfg.eye === "round"){
+    ctx.ellipse(0, 0, w/2, h/2, 0, 0, 6.29);
+  } else if (this.cfg.eye === "symbiote"){
+    /* designed for the right eye; the caller mirrors it for the left.
+       Inner point low by the nose, outer point swept up. */
+    ctx.moveTo(-w/2, h*0.16);
+    ctx.quadraticCurveTo(-w*0.24, -h*0.34, w*0.06, -h*0.44);
+    ctx.quadraticCurveTo(w*0.34, -h*0.52, w/2, -h*0.30);
+    ctx.quadraticCurveTo(w*0.30, h*0.26, -w*0.04, h*0.42);
+    ctx.quadraticCurveTo(-w*0.34, h*0.40, -w/2, h*0.16);
+    ctx.closePath();
+  } else if (this.cfg.eye === "lens"){
+    /* Spider-Man mask lens: sharp inner point, tall rounded outer side */
+    ctx.moveTo(-w/2, h*0.30);
+    ctx.quadraticCurveTo(-w*0.30, -h*0.28, w*0.02, -h*0.48);
+    ctx.quadraticCurveTo(w*0.36, -h*0.46, w/2, -h*0.08);
+    ctx.quadraticCurveTo(w*0.34, h*0.38, -w*0.02, h*0.46);
+    ctx.quadraticCurveTo(-w*0.36, h*0.48, -w/2, h*0.30);
+    ctx.closePath();
+  } else {
+    /* almond / glow: flatter top lid, rounder bottom lid */
+    ctx.moveTo(-w/2, 0);
+    ctx.quadraticCurveTo(-w*0.20, -h*0.52, w*0.14, -h*0.48);
+    ctx.quadraticCurveTo(w*0.40, -h*0.36, w/2, -h*0.04);
+    ctx.quadraticCurveTo(w*0.22, h*0.50, -w*0.14, h*0.48);
+    ctx.quadraticCurveTo(-w*0.40, h*0.34, -w/2, 0);
+    ctx.closePath();
+  }
+};
+Stage.prototype.drawEyes = function(t){
+  var ctx = this.ctx, c = this.center(), cfg = this.cfg;
+  var ew = cfg.eye === "carnage" ? 66 : cfg.eye === "lens" ? 60 : cfg.eye === "symbiote" ? 58 : cfg.eye === "glow" ? 56 : cfg.eye === "round" ? 36 : 46;
+  var eh = cfg.eye === "carnage" ? 42 : cfg.eye === "lens" ? 42 : cfg.eye === "symbiote" ? 38 : cfg.eye === "glow" ? 38 : cfg.eye === "round" ? 36 : 32;
+  var gap = cfg.eye === "carnage" ? 41 : cfg.eye === "lens" ? 44 : cfg.eye === "symbiote" ? 42 : cfg.eye === "glow" ? 40 : cfg.eye === "round" ? 36 : 37;
+  var self = this;
+  ctx.save();
+  ctx.translate(c.x + this.lookX * 3, c.y - (cfg.eye === "carnage" ? 13 : 15));
+  ctx.rotate(this.rot * Math.PI / 180);
+  ctx.scale(this.scaleX, this.scaleY);
+  if (cfg.blush){
+    [-1, 1].forEach(function(side){
+      ctx.fillStyle = "rgba(244,114,182,.5)";
+      ctx.beginPath(); ctx.ellipse(side * 62, 10, 11, 6.5, 0, 0, 6.29); ctx.fill();
+    });
+  }
+  [-1, 1].forEach(function(side){
+    var ex = side * gap;
+    if (cfg.eye === "carnage"){
+      /* black symbiote vein cracks radiating from the eye corners
+         across the red face, each tapering and branching */
+      ctx.save();
+      ctx.strokeStyle = "rgba(18,2,4,.88)"; ctx.lineCap = "round";
+      var veins = [
+        [0.44, -0.34, 0.72, -0.62, 0.92, -0.58, 3.2],
+        [0.48, -0.08, 0.78, -0.16, 0.98, -0.30, 2.4],
+        [-0.44, 0.30, -0.56, 0.46, -0.58, 0.64, 2.2],
+        [0.30, 0.38, 0.52, 0.60, 0.74, 0.62, 2.0]
+      ];
+      veins.forEach(function(v){
+        ctx.lineWidth = v[6];
+        ctx.beginPath();
+        ctx.moveTo(ex + side * ew * v[0], eh * v[1]);
+        ctx.quadraticCurveTo(ex + side * ew * v[2], eh * v[3], ex + side * ew * v[4], eh * v[5]);
+        ctx.stroke();
+        ctx.lineWidth = v[6] * 0.45;
+        ctx.beginPath();
+        ctx.moveTo(ex + side * ew * v[2], eh * v[3]);
+        ctx.lineTo(ex + side * ew * (v[2] + 0.10), eh * (v[3] - 0.20));
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+    /* brow sits close to the eye, only where the character has one
+       (currently none of them do) */
+    if (cfg.browStyle !== "none"){
+      var browY = -eh/2 - 5;
+      var outerX = ex + side * ew * 0.40, innerX = ex - side * ew * 0.40;
+      ctx.save(); ctx.globalAlpha = 0.92;
+      ctx.strokeStyle = cfg.brow; ctx.lineWidth = 4.4; ctx.lineCap = "round";
+      ctx.beginPath();
+      if (cfg.browStyle === "angry"){
+        ctx.moveTo(outerX, browY - 5);
+        ctx.quadraticCurveTo(ex, browY - 1, innerX, browY + 5);
+      } else if (cfg.browStyle === "cute"){
+        ctx.moveTo(outerX, browY + 1);
+        ctx.quadraticCurveTo(ex, browY - 6, innerX, browY + 1);
+      } else if (cfg.browStyle === "raised"){
+        ctx.moveTo(outerX, browY - 2);
+        ctx.quadraticCurveTo(ex, browY - 8, innerX, browY - 2);
+      } else {
+        ctx.moveTo(outerX, browY + 1);
+        ctx.quadraticCurveTo(ex, browY - 4, innerX, browY + 1);
+      }
+      ctx.stroke(); ctx.restore();
+    }
+    /* eyeball; mirrored so symbiote / lens shapes face outward,
+       squashed vertically by the blink so both eyes close together */
+    ctx.save();
+    ctx.translate(ex, 0);
+    ctx.scale(side * self.eyeWide, Math.max(.07, self.eyeOpen) * self.eyeWide);
+    var px = side * self.lookX * (cfg.eye === "carnage" ? 9 : 7), py = self.lookY * (cfg.eye === "carnage" ? 5.4 : 4.8);
+    self.eyePath(ew, eh);
+    var fillGrad = ctx.createLinearGradient(0, -eh/2, 0, eh/2);
+    if (cfg.eye === "carnage"){ fillGrad.addColorStop(0, "#ffffff"); fillGrad.addColorStop(0.55, "#fff1f1"); fillGrad.addColorStop(1, "#f0b8b8"); }
+    else if (cfg.eye === "symbiote"){ fillGrad.addColorStop(0, "#33363f"); fillGrad.addColorStop(0.45, "#101116"); fillGrad.addColorStop(1, "#050607"); }
+    else if (cfg.eye === "lens"){ fillGrad.addColorStop(0, "#ffffff"); fillGrad.addColorStop(0.7, "#eef4ff"); fillGrad.addColorStop(1, "#c9dcf7"); }
+    else if (cfg.eye === "glow"){ fillGrad.addColorStop(0, "#0b4266"); fillGrad.addColorStop(1, "#041c2e"); }
+    else { fillGrad.addColorStop(0, cfg.sclera); fillGrad.addColorStop(1, "#dde3f0"); }
+    if (cfg.eye === "glow"){ ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 16; }
+    else if (cfg.eye === "carnage"){ ctx.shadowColor = "rgba(229,56,59,.55)"; ctx.shadowBlur = 13; }
+    ctx.fillStyle = fillGrad; ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.save(); ctx.clip();
+    if (cfg.eye === "carnage"){
+      /* bloodshot veins creeping in from the corners */
+      ctx.strokeStyle = "rgba(179,15,26,.5)"; ctx.lineCap = "round";
+      [[-0.48,0.26,-0.30,0.10,-0.16,0.16,1.5],[-0.42,-0.18,-0.28,-0.08,-0.18,-0.16,1.2],
+       [0.46,-0.30,0.32,-0.14,0.20,-0.18,1.4],[0.40,0.22,0.28,0.12,0.18,0.18,1.2],
+       [-0.20,0.46,-0.12,0.32,-0.04,0.26,1.1]].forEach(function(v){
+        ctx.lineWidth = v[6];
+        ctx.beginPath();
+        ctx.moveTo(ew * v[0], eh * v[1]);
+        ctx.quadraticCurveTo(ew * v[2], eh * v[3], ew * v[4], eh * v[5]);
+        ctx.stroke();
+      });
+      /* glowing red iris with a black slit pupil that tracks you;
+         the slit narrows as your cursor nears or presses */
+      var irisR2 = 10.5 * self.pupilScale;
+      var irisGrad3 = ctx.createRadialGradient(px, py, 1, px, py, irisR2);
+      irisGrad3.addColorStop(0, "#ff5a4d");
+      irisGrad3.addColorStop(0.45, "#e5383b");
+      irisGrad3.addColorStop(0.85, "#8f0d16");
+      irisGrad3.addColorStop(1, "rgba(77,5,9,0)");
+      ctx.shadowColor = "rgba(229,56,59,.8)"; ctx.shadowBlur = 10;
+      ctx.fillStyle = irisGrad3;
+      ctx.beginPath(); ctx.arc(px, py, irisR2, 0, 6.29); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#0d0103";
+      ctx.beginPath();
+      ctx.ellipse(px, py, Math.max(1.5, 3.4 - 1.5 * (self.pupilScale - 1)), 8.6 * self.pupilScale, 0, 0, 6.29);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(px - 3.4, py - 4.2, 2.1, 0, 6.29); ctx.fill();
+      ctx.globalAlpha = .7;
+      ctx.beginPath(); ctx.arc(px + 3.6, py + 4.6, 1.1, 0, 6.29); ctx.fill();
+      ctx.globalAlpha = 1;
+      /* wet glossy streak along the top of the eye */
+      ctx.save(); ctx.translate(-ew*0.10, -eh*0.26); ctx.rotate(-0.34);
+      ctx.fillStyle = "rgba(255,255,255,.9)";
+      ctx.beginPath(); ctx.ellipse(0, 0, ew*0.20, eh*0.09, 0, 0, 6.29); ctx.fill();
+      ctx.restore();
+      /* red rim light pooling along the torn bottom edge */
+      ctx.fillStyle = "rgba(229,56,59,.28)";
+      ctx.beginPath(); ctx.ellipse(ew*0.02, eh*0.52, ew*0.42, eh*0.20, 0, 0, 6.29); ctx.fill();
+    } else if (cfg.eye === "symbiote"){
+      /* glossy streak + a small white pupil that tracks you */
+      ctx.save(); ctx.translate(ew*0.04, -eh*0.20); ctx.rotate(-0.42);
+      ctx.fillStyle = "rgba(255,255,255,.92)";
+      ctx.beginPath(); ctx.ellipse(0, 0, ew*0.27, eh*0.13, 0, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.35)";
+      ctx.beginPath(); ctx.ellipse(ew*0.10, eh*0.16, ew*0.16, eh*0.08, 0, 0, 6.29); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = "rgba(255,255,255,.28)";
+      ctx.beginPath(); ctx.arc(px, py + 3, 7 * self.pupilScale, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(px, py + 3, 3.4 * self.pupilScale, 0, 6.29); ctx.fill();
+    } else if (cfg.eye === "lens"){
+      /* no pupil in a mask lens: shading + a soft shadow that shifts */
+      ctx.fillStyle = "rgba(37,99,235,.14)";
+      ctx.beginPath(); ctx.ellipse(px, py + 4, 11, 8, 0, 0, 6.29); ctx.fill();
+      ctx.save(); ctx.translate(-ew*0.08, -eh*0.24); ctx.rotate(-0.38);
+      ctx.fillStyle = "rgba(255,255,255,.95)";
+      ctx.beginPath(); ctx.ellipse(0, 0, ew*0.24, eh*0.11, 0, 0, 6.29); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = "rgba(100,140,200,.20)";
+      ctx.beginPath(); ctx.ellipse(ew*0.16, eh*0.34, ew*0.30, eh*0.16, 0.2, 0, 6.29); ctx.fill();
+    } else if (cfg.eye === "glow"){
+      var irisGrad = ctx.createRadialGradient(px, py, 1, px, py, 12 * self.pupilScale);
+      irisGrad.addColorStop(0, "#f0f9ff");
+      irisGrad.addColorStop(0.35, "#7dd3fc");
+      irisGrad.addColorStop(0.75, "#0284c7");
+      irisGrad.addColorStop(1, "rgba(3,105,161,0)");
+      ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 14;
+      ctx.fillStyle = irisGrad;
+      ctx.beginPath(); ctx.arc(px, py, 12 * self.pupilScale, 0, 6.29); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(px, py, 3.6 * self.pupilScale, 0, 6.29); ctx.fill();
+      ctx.strokeStyle = "rgba(224,242,254,.9)"; ctx.lineWidth = 1.4; ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(px - 7, py - 6); ctx.lineTo(px - 3, py - 1); ctx.lineTo(px - 6, py + 3);
+      ctx.stroke();
+    } else {
+      var irisR = (cfg.eye === "round" ? 10.5 : 9.6) * self.pupilScale;
+      var irisGrad2 = ctx.createRadialGradient(px - 2, py - 2, 1, px, py, irisR);
+      irisGrad2.addColorStop(0, cfg.iris);
+      irisGrad2.addColorStop(0.72, cfg.iris);
+      irisGrad2.addColorStop(1, "#0b0b10");
+      ctx.fillStyle = irisGrad2;
+      ctx.beginPath(); ctx.arc(px, py, irisR, 0, 6.29); ctx.fill();
+      ctx.strokeStyle = "rgba(11,11,16,.35)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(px, py, irisR - 0.6, 0, 6.29); ctx.stroke();
+      ctx.fillStyle = "#0b0b10";
+      ctx.beginPath(); ctx.arc(px, py, 4.6 * self.pupilScale, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(px - side * 2.8, py - 3.2, 2.2, 0, 6.29); ctx.fill();
+      ctx.globalAlpha = .75;
+      ctx.beginPath(); ctx.arc(px + side * 2.6, py + 2.8, 1.15, 0, 6.29); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+    self.eyePath(ew, eh);
+    ctx.strokeStyle = cfg.outline;
+    ctx.lineWidth = cfg.eye === "lens" ? 5.6 : cfg.eye === "carnage" ? 4.4 : cfg.eye === "glow" ? 2.6 : cfg.eye === "symbiote" ? 2.4 : 3;
+    ctx.lineJoin = cfg.eye === "carnage" ? "miter" : "round"; /* keep Carnage's spikes sharp */
+    ctx.stroke();
+    if (cfg.eye === "almond" || cfg.eye === "round"){
+      /* little outer lash flick */
+      ctx.strokeStyle = cfg.outline; ctx.lineWidth = 3; ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(ew/2 - 2, -eh*0.06);
+      ctx.lineTo(ew/2 + 5, -eh*0.06 - 5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  });
+  ctx.restore();
+};
+
+Stage.prototype.draw = function(t){
+  var ctx = this.ctx, c = this.center();
+  ctx.clearRect(0, 0, this.w, this.h);
+  var self = this;
+
+  /* 3D ground shadow, then the back half of the orbit, masked out
+     where the pill and its extruded wall sit so the elements pass
+     truly behind the button */
+  this.drawGroundShadow();
+  this.drawOrbiters(t, false);
+  if (this.visible){
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.translate(c.x, c.y);
+    ctx.rotate(this.rot * Math.PI / 180);
+    ctx.scale(this.scaleX, this.scaleY);
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(-this.bw/2, -this.bh/2, this.bw, this.bh + 13, this.bh/2);
+    else ctx.rect(-this.bw/2, -this.bh/2, this.bw, this.bh + 13);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /* lingering splats */
+  this.splats.forEach(function(sp){
+    var fade = 1 - sp.t/sp.max;
+    ctx.save(); ctx.globalAlpha = Math.min(1, fade*1.6) * .92;
+    ctx.fillStyle = self.type === "lava" ? "#ea580c" : self.type === "water" ? "rgba(14,165,233,.75)" : "#11162e";
+    if (self.type === "lava"){ ctx.shadowColor = "#f97316"; ctx.shadowBlur = 14; }
+    ctx.beginPath();
+    for (var i = 0; i <= 12; i++){
+      var a2 = i/12*Math.PI*2;
+      var r = sp.r * (0.72 + 0.38*Math.abs(Math.sin(a2*2.5 + sp.seed)));
+      var x2 = sp.x + Math.cos(a2)*r, y2 = sp.y + Math.sin(a2)*r*.78;
+      if (i === 0) ctx.moveTo(x2,y2); else ctx.lineTo(x2,y2);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0;
+    /* glossy dome highlight, so the splat sits up in 3D */
+    ctx.fillStyle = "rgba(255,255,255,.5)";
+    ctx.beginPath();
+    ctx.ellipse(sp.x - sp.r * 0.32, sp.y - sp.r * 0.3, sp.r * 0.3, sp.r * 0.16, -0.5, 0, 6.29);
+    ctx.fill();
+    for (var j = 0; j < 7; j++){
+      var a3 = sp.seed + j*1.7;
+      ctx.beginPath();
+      ctx.arc(sp.x + Math.cos(a3)*sp.r*1.45, sp.y + Math.sin(a3)*sp.r*1.1, 2.6, 0, 6.29);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+
+  this.drawIdle(t);
+  this.drawReach(t);
+
+  /* pill shockwave rings */
+  this.rings.forEach(function(r){
+    var e = 1 - Math.pow(1 - r.t, 3);
+    var w = self.bw + e*190*r.power, h = self.bh + e*110*r.power;
+    ctx.save();
+    ctx.globalAlpha = (1 - r.t) * .55;
+    ctx.strokeStyle = self.cfg.colors[1] || self.cfg.colors[0];
+    ctx.lineWidth = 3.5 * (1 - r.t) + .6;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(c.x-w/2, c.y-h/2, w, h, h/2);
+    else ctx.rect(c.x-w/2, c.y-h/2, w, h);
+    ctx.stroke(); ctx.restore();
+  });
+
+  /* Water foam rings and crown sheet, under the droplets */
+  this.drawFoam(t);
+
+  /* particles: splash, ambient and the cursor trail — discrete bits only */
+  this.particles.forEach(function(p){
+    var f = 1 - p.life/p.max;
+    ctx.save(); ctx.globalAlpha = Math.min(1, f*1.8);
+    /* pseudo-3D projection for Water droplets: depth z scales their
+       position from the splash origin, their size and their brightness */
+    var proj = 1, px = p.x, py = p.y;
+    if (p.z !== undefined){
+      proj = clamp(270 / (270 + p.z), 0.5, 1.55);
+      px = p.ox + (p.x - p.ox) * proj;
+      py = p.oy + (p.y - p.oy) * proj;
+      ctx.globalAlpha *= clamp(proj, 0.45, 1.1);
+    }
+    ctx.translate(px, py);
+    if (p.z !== undefined) ctx.scale(proj, proj); /* depth scales the whole bit */
+    if (p.shape === "spark"){
+      ctx.rotate(Math.atan2(p.vy, p.vx));
+      ctx.strokeStyle = p.color; ctx.lineWidth = 2; ctx.lineCap = "round";
+      ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.moveTo(-p.size*3.2, 0); ctx.lineTo(p.size*1.4, 0); ctx.stroke();
+    } else if (p.shape === "shard"){
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color; ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = .8;
+      ctx.beginPath();
+      ctx.moveTo(p.size*1.8, 0); ctx.lineTo(-p.size, -p.size*.7); ctx.lineTo(-p.size*.4, p.size*.8);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (p.shape === "star"){
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color; ctx.shadowBlur = 7;
+      ctx.beginPath();
+      for (var i = 0; i < 8; i++){
+        var a = i*Math.PI/4, r = i % 2 ? p.size*.42 : p.size*1.5;
+        var x = Math.cos(a)*r, y = Math.sin(a)*r;
+        if (i === 0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.closePath(); ctx.fill();
+    } else if (p.shape === "bubble"){
+      ctx.strokeStyle = "rgba(220,252,231,.95)"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(0, 0, p.size, 0, 6.29); ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.85)";
+      ctx.beginPath(); ctx.arc(-p.size*.35, -p.size*.35, p.size*.26, 0, 6.29); ctx.fill();
+    } else if (p.shape === "flame"){
+      ctx.rotate(clamp(p.vx * 0.004, -0.5, 0.5));
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = "rgba(249,115,22,.85)"; ctx.shadowBlur = 10;
+      var fs = p.size * (0.45 + 0.55 * f);
+      ctx.beginPath();
+      ctx.moveTo(0, -fs*1.9);
+      ctx.quadraticCurveTo(fs*1.05, -fs*0.2, fs*0.72, fs*0.75);
+      ctx.quadraticCurveTo(fs*0.35, fs*1.25, 0, fs*1.25);
+      ctx.quadraticCurveTo(-fs*0.35, fs*1.25, -fs*0.72, fs*0.75);
+      ctx.quadraticCurveTo(-fs*1.05, -fs*0.2, 0, -fs*1.9);
+      ctx.closePath(); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "rgba(254,240,138,.9)";
+      ctx.beginPath(); ctx.ellipse(0, fs*0.45, fs*0.36, fs*0.55, 0, 0, 6.29); ctx.fill();
+    } else if (p.shape === "ember"){
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = "#f97316"; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(0, 0, p.size*f + .6, 0, 6.29); ctx.fill();
+    } else if (p.shape === "hex"){
+      /* honeycomb cells flying off in the splash */
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = "rgba(217,119,6,.7)"; ctx.shadowBlur = 7;
+      ctx.beginPath();
+      for (var hi2 = 0; hi2 < 6; hi2++){
+        var ha2 = Math.PI/6 + hi2 * Math.PI/3;
+        var hx2 = Math.cos(ha2) * p.size, hy2 = Math.sin(ha2) * p.size;
+        if (hi2 === 0) ctx.moveTo(hx2, hy2); else ctx.lineTo(hx2, hy2);
+      }
+      ctx.closePath(); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = "rgba(120,53,4,.7)"; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.65)";
+      ctx.beginPath();
+      ctx.ellipse(-p.size*.3, -p.size*.35, p.size*.3, p.size*.16, -0.5, 0, 6.29);
+      ctx.fill();
+    } else if (p.shape === "drop3d"){
+      /* glossy 3D water droplet: sphere shading, bright highlight,
+         stretched a little along its flight */
+      var dsp = Math.hypot(p.vx, p.vy);
+      var dr = p.size; /* depth scale already applied */
+      ctx.rotate(Math.atan2(p.vy, p.vx));
+      var dgrad = ctx.createRadialGradient(-dr * .38, -dr * .42, dr * .12, 0, 0, dr * 1.25);
+      dgrad.addColorStop(0, "#ffffff");
+      dgrad.addColorStop(0.32, p.color);
+      dgrad.addColorStop(1, "#0369a1");
+      ctx.fillStyle = dgrad;
+      ctx.shadowColor = "rgba(14,165,233,.55)"; ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, dr * (1 + Math.min(0.85, dsp / 420)), dr * 0.88, 0, 0, 6.29);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "rgba(255,255,255,.95)";
+      ctx.beginPath();
+      ctx.ellipse(-dr * .42, -dr * .45, dr * .3, dr * .18, -0.6, 0, 6.29);
+      ctx.fill();
+    } else if (p.shape === "mist"){
+      ctx.globalAlpha *= 0.4;
+      ctx.fillStyle = "#e0f2fe";
+      ctx.beginPath(); ctx.arc(0, 0, p.size * (1.6 - f * 0.6), 0, 6.29); ctx.fill();
+    } else { /* drop / blob / inkdrop: stretched along flight */
+      var sp = Math.hypot(p.vx, p.vy);
+      ctx.rotate(Math.atan2(p.vy, p.vx));
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size * (1 + Math.min(1.6, sp/260)), p.size * .78, 0, 0, 6.29);
+      ctx.fill();
+      if (p.shape === "blob"){
+        ctx.fillStyle = "rgba(255,255,255,.55)";
+        ctx.beginPath();
+        ctx.ellipse(-p.size * .35, -p.size * .3, p.size * .32, p.size * .18, 0, 0, 6.29);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  });
+
+  this.drawOrbiters(t, true); /* front half of the orbit, over the face */
+  this.drawEyes(t);
+
+  /* cursor animation on top, one ring per pointer (multi-touch) */
+  this.pointers.forEach(function(p){ self.drawCursor(p, t); });
+};
+
+/* ---------------- standalone download ----------------
+   Builds one self-contained HTML file for a single button: its exact
+   CSS rules are lifted from this page's stylesheet, and the same
+   engine functions running here are serialised into the file. */
+function typeCSS(type){
+  var out = [];
+  for (var s = 0; s < document.styleSheets.length; s++){
+    var rules;
+    try { rules = document.styleSheets[s].cssRules; } catch(e){ continue; }
+    if (!rules) continue;
+    for (var i = 0; i < rules.length; i++){
+      var rule = rules[i];
+      if (rule.type === 7 && (rule.name === "lavaPulse" || rule.name === "honeyGlow" || rule.name === "firePulse" || rule.name === "waterShine")){ out.push(rule.cssText); continue; }
+      if (rule.selectorText && rule.selectorText.indexOf(".t-" + type) !== -1){
+        out.push(rule.cssText.split(".t-" + type + " ").join("").split(".t-" + type).join(".card"));
+      }
+    }
+  }
+  return out.join("\n");
+}
+function standaloneHTML(def){
+  var clean = { type:def.type, name:def.name, label:def.label, tag:def.tag, blurb:def.blurb,
+                idle:def.idle, near:def.near, grab:def.grab, splash:def.splash };
+  var cfg = {}; cfg[def.type] = CFG[def.type];
+  var engine = [clamp, lerp, rand, pick, Stage]
+    .map(function(f){ return f.toString(); }).join("\n\n");
+  Object.getOwnPropertyNames(Stage.prototype).forEach(function(name){
+    if (name !== "constructor") engine += "\n\nStage.prototype." + name + " = " + Stage.prototype[name].toString() + ";";
+  });
+  var baseCSS = [
+    ":root{color-scheme:light dark;--bg:#e9ebf2;--panel:#f7f8fc;--ink:#151722;--muted:#5b6070;--line:rgba(21,23,34,.12);--dot:rgba(21,23,34,.14);--chip:#ffffff}",
+    "@media (prefers-color-scheme:dark){:root{--bg:#0c0d13;--panel:#14161f;--ink:#f2f3f8;--muted:#9aa0b4;--line:rgba(242,243,248,.12);--dot:rgba(242,243,248,.13);--chip:#1c1f2b}}",
+    "*{box-sizing:border-box}",
+    "body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;padding:24px 14px}",
+    "main{width:min(680px,100%)}",
+    "h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.02em;margin:0 0 6px;text-align:center}",
+    ".hint{margin:0 0 18px;text-align:center;color:var(--muted);font-weight:600;font-size:14.5px}",
+    ".card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(24,26,44,.16)}",
+    ".stage{position:relative;height:min(500px,72vh);overflow:hidden;touch-action:pan-y;cursor:none;perspective:800px;perspective-origin:50% 40%;background:radial-gradient(480px 260px at 50% 42%,var(--tint) 0%,transparent 68%),radial-gradient(var(--dot) 1.1px,transparent 1.2px);background-size:auto,22px 22px}",
+    ".stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}",
+    ".status{position:absolute;left:14px;bottom:12px;z-index:4;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:calc(100% - 28px);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".status i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}",
+    ".btn{position:absolute;left:50%;top:44%;z-index:2;width:min(340px,82%);height:92px;border:0;border-radius:999px;cursor:none;transform:translate(-50%,-50%);font:inherit;font-weight:900;font-size:17px;letter-spacing:.18em;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overflow:visible;transform-style:preserve-3d;will-change:transform}",
+    ".btn::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;transform:translateZ(2px)}",
+    ".btn::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:radial-gradient(190px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.4),transparent 65%);opacity:var(--shine,0);transform:translateZ(8px)}",
+    ".btn .label{position:absolute;left:0;right:0;bottom:14px;z-index:2;text-align:center;padding-left:.18em;transform:translateZ(18px);text-shadow:0 1px 0 var(--labelsh,rgba(0,0,0,.32)),0 2px 0 var(--labelsh,rgba(0,0,0,.32)),0 3px 0 var(--labelsh,rgba(0,0,0,.32)),0 6px 10px rgba(0,0,0,.30)}",
+    ".btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}",
+    ".card .stage .btn{box-shadow:0 calc(var(--dy,2.2px)*1) 0 var(--depth,#333),0 calc(var(--dy,2.2px)*2) 0 var(--depth,#333),0 calc(var(--dy,2.2px)*3) 0 var(--depth-dark,#111),0 calc(var(--dy,2.2px)*4) 0 var(--depth-dark,#111),0 calc(var(--dy,2.2px)*5) 0 var(--depth-dark,#111),0 30px 42px var(--glow,rgba(0,0,0,.4)),inset 0 0 0 2px var(--ring,transparent),inset 0 2px 3px rgba(255,255,255,.45),inset 0 -12px 20px var(--inset,rgba(0,0,0,.38))}",
+    "@media (prefers-reduced-motion:reduce){.btn::before{animation:none}}"
+  ].join("\n");
+  var script = [
+    '"use strict";',
+    'var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;',
+    "var CFG = " + JSON.stringify(cfg) + ";",
+    engine,
+    "var def = " + JSON.stringify(clean) + ";",
+    'def.el = document.querySelector(".card");',
+    "var stage = new Stage(def, 0);",
+    "stage.visible = true;",
+    "var last = performance.now();",
+    "function frame(now){",
+    "  var dt = Math.min(0.033, (now - last) / 1000);",
+    "  last = now;",
+    "  stage.update(dt, now / 1000);",
+    "  stage.draw(now / 1000);",
+    "  requestAnimationFrame(frame);",
+    "}",
+    "requestAnimationFrame(frame);"
+  ].join("\n");
+  return "<!doctype html>\n" +
+    '<html lang="en">\n<head>\n<meta charset="utf-8" />\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />\n' +
+    '<meta name="color-scheme" content="light dark" />\n' +
+    '<link rel="icon" href="data:," />\n' +
+    "<title>" + def.name + " Button</title>\n" +
+    '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
+    '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">\n' +
+    "<style>\n" + baseCSS + "\n" + typeCSS(def.type) + "\n</style>\n</head>\n<body>\n<main>\n" +
+    "<h1>" + def.name + " Button</h1>\n" +
+    '<p class="hint">' + (CFG[def.type].orb ? 'Grab, drag, tap — watch its 3D elements orbit.' : 'Grab, drag, tap — it tilts and pops in 3D.') + '</p>\n' +
+    '<article class="card">\n<div class="stage">\n<canvas aria-hidden="true"></canvas>\n' +
+    '<button class="btn" type="button" aria-label="' + def.name + (CFG[def.type].orb ? ' button with 3D elements orbiting it.' : ' button with 3D depth.') + ' Its eyes follow your cursor' + (CFG[def.type].tentacle ? ' and its tentacles reach for it' : '') + (def.type === "spidey" ? ' and its web net shoots to it and every touch gives a web ring, with no splash' : '') + (def.type === "electric" ? ' and electric waves reach for it' : '') + (def.type === "water" ? ' and little fish swim inside it and gather to your cursor' : '') + (def.type === "spidey" ? '. Press for a web ring, drag to stretch.' : '. Press to splash, drag to stretch.') + '">' +
+    '<span class="label">' + def.label + "</span></button>\n" +
+    '<div class="status"><i></i><span>' + def.idle + "</span></div>\n</div>\n</article>\n</main>\n" +
+    "<script>\n" + script + "\n<\/script>\n</body>\n</html>\n";
+}
+function downloadButton(def, stage){
+  var filename = def.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-button.html";
+  var blob = new Blob([standaloneHTML(def)], { type: "text/html" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  if (stage){
+    var c = stage.center();
+    stage.squashV += 4.6; stage.splash(c.x, c.y, 0.8);
+    stage.setStatus("Code downloaded — " + filename);
+    stage.splashMsgUntil = performance.now() + 2400;
+  }
+}
+
+/* ---------------- run ---------------- */
+var stages = DEFS.map(function(d, i){ return new Stage(d, i); });
+document.querySelectorAll("[data-code]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var type = btn.getAttribute("data-code");
+    var def = DEFS.filter(function(d){ return d.type === type; })[0];
+    var stage = stages.filter(function(s){ return s.type === type; })[0];
+    if (def) downloadButton(def, stage);
+  });
+});
+
+/* fullscreen preview: the same live button, big, in an overlay */
+var previewEl = document.getElementById("preview");
+var previewMount = document.getElementById("previewMount");
+var previewStage = null, previewReturnFocus = null;
+function previewHint(def){ return CFG[def.type].orb ? "Grab, drag, tap — watch its 3D elements orbit." : "Grab, drag, tap — it tilts and pops in 3D."; }
+function openPreview(def, trigger){
+  closePreview(true);
+  previewReturnFocus = trigger || null;
+  document.getElementById("previewTitle").textContent = def.name;
+  document.getElementById("previewHint").textContent = previewHint(def);
+  previewMount.innerHTML =
+    '<article class="card preview-card t-' + def.type + '">' +
+      '<div class="stage"><canvas aria-hidden="true"></canvas>' +
+      '<button class="btn" type="button" aria-label="' + def.name + (CFG[def.type].orb ? ' button with 3D elements orbiting it' : ' button with 3D depth') + ', fullscreen preview. Press, drag and tap to play with it.">' +
+      '<span class="label">' + def.label + '</span></button>' +
+      '<div class="status"><i></i><span>' + def.idle + '</span></div></div></article>';
+  var clone = { type:def.type, name:def.name, label:def.label, tag:def.tag, blurb:def.blurb,
+                idle:def.idle, near:def.near, grab:def.grab, splash:def.splash,
+                el: previewMount.querySelector(".card") };
+  previewStage = new Stage(clone, DEFS.indexOf(def));
+  previewStage.visible = true;
+  stages.push(previewStage);
+  previewEl.hidden = false;
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(function(){ if (previewStage) previewStage.resize(); });
+  document.getElementById("previewClose").focus();
+}
+function closePreview(keepFocus){
+  if (previewStage){
+    var idx = stages.indexOf(previewStage);
+    if (idx !== -1) stages.splice(idx, 1);
+    previewStage = null;
+  }
+  previewMount.innerHTML = "";
+  previewEl.hidden = true;
+  document.body.style.overflow = "";
+  if (!keepFocus && previewReturnFocus) previewReturnFocus.focus();
+  previewReturnFocus = null;
+}
+document.querySelectorAll("[data-preview]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var type = btn.getAttribute("data-preview");
+    var def = DEFS.filter(function(d){ return d.type === type; })[0];
+    if (def) openPreview(def, btn);
+  });
+});
+document.getElementById("previewClose").addEventListener("click", function(){ closePreview(false); });
+document.getElementById("previewBackdrop").addEventListener("click", function(){ closePreview(false); });
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && !previewEl.hidden) closePreview(false);
+});
+
+/* gallery background toggle: light stage / dark stage */
+var themeToggle = document.getElementById("themeToggle");
+var MOON_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>';
+var SUN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg>';
+function effectiveDark(){
+  var forced = document.documentElement.getAttribute("data-theme");
+  if (forced) return forced === "dark";
+  return true; /* black stage by default, like the storefront */
+}
+function renderThemeToggle(){
+  var dark = effectiveDark();
+  themeToggle.innerHTML = dark ? SUN_ICON : MOON_ICON; /* icon only, no words */
+  themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
+  themeToggle.setAttribute("aria-label", dark ? "Switch to light stage" : "Switch to dark stage");
+}
+themeToggle.addEventListener("click", function(){
+  document.documentElement.setAttribute("data-theme", effectiveDark() ? "light" : "dark");
+  renderThemeToggle();
+  stages.forEach(function(st){ st.resize(); });
+});
+renderThemeToggle();
+
+if ("IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      stages.forEach(function(st){
+        if (st.stageEl === en.target) st.visible = en.isIntersecting;
+      });
+    });
+  }, { threshold: 0.04 });
+  stages.forEach(function(st){ io.observe(st.stageEl); });
+} else {
+  stages.forEach(function(st){ st.visible = true; });
+}
+
+document.getElementById("splashAll").addEventListener("click", function(){
+  stages.forEach(function(st, i){
+    setTimeout(function(){
+      var c = st.center();
+      st.squashV += 5.4;
+      st.splash(c.x + rand(-50, 50), c.y + rand(-14, 14), 1);
+      st.setStatus(st.def.splash);
+      st.splashMsgUntil = performance.now() + 1600;
+    }, REDUCED ? 0 : i * 110);
+  });
+});
+
+var last = performance.now();
+function frame(now){
+  var dt = Math.min(0.033, (now - last) / 1000);
+  last = now;
+  var t = now / 1000;
+  stages.forEach(function(st){
+    st.update(dt, t);
+    st.draw(t); /* always draw, so every pair of eyes is there before scrolling */
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
